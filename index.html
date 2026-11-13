@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ryan Julius | AI & Edge Developer</title>
+  <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -62,7 +63,14 @@
     }
 
     /* ─── AURORA BLOBS BLUEPRINT ─── */
+    /* Registered as colours so the browser can fade between section palettes */
+    @property --b1-col { syntax: '<color>'; inherits: true; initial-value: rgba(74, 143, 255, 0.4); }
+    @property --b2-col { syntax: '<color>'; inherits: true; initial-value: rgba(0, 229, 196, 0.3); }
+    @property --b3-col { syntax: '<color>'; inherits: true; initial-value: rgba(85, 153, 255, 0.25); }
+    @property --b4-col { syntax: '<color>'; inherits: true; initial-value: rgba(83, 182, 212, 0.2); }
+
     .dynamic-bg {
+      transition: --b1-col 2.5s ease, --b2-col 2.5s ease, --b3-col 2.5s ease, --b4-col 2.5s ease;
       position: fixed;
       inset: 0;
       z-index: 0;
@@ -646,6 +654,89 @@
       color: var(--accent);
     }
 
+    /* ─── HOW I WORK WITH AI (one story, six moments) ─── */
+    .hw-layout { max-width: 1100px; margin: 0 auto; padding: 0 2rem; display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 4rem; }
+    .hw-rail { position: sticky; top: 7rem; align-self: start; display: flex; flex-direction: column; gap: 0.15rem; }
+    .hw-rail-title { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
+    .hw-rail a { display: block; padding: 0.55rem 0 0.55rem 1rem; border-left: 1px solid rgba(255,255,255,0.12); color: var(--text-dim); text-decoration: none; font-size: 0.9rem; font-weight: 300; transition: color 0.3s, border-color 0.3s; }
+    .hw-rail a:hover, .hw-rail a.is-active { color: var(--cream); border-left-color: var(--gold); }
+    .hw-story { position: relative; max-width: 720px; }
+    .hw-story::before { content: ''; position: absolute; left: 7px; top: 0.6rem; bottom: 0; width: 1px; background: linear-gradient(to bottom, rgba(219,150,85,0.5), rgba(219,150,85,0.05)); }
+    .hw-beat { position: relative; padding: 0 0 5rem 3rem; scroll-margin-top: calc(6rem + 40px); }
+    .hw-beat::before { content: ''; position: absolute; left: 2px; top: 0.45rem; width: 11px; height: 11px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 5px rgba(219,150,85,0.15); }
+    .hw-when { display: block; font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
+    .hw-beat h3 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.15; color: var(--cream); margin-bottom: 1.25rem; }
+    .hw-beat h3 em { color: var(--gold); font-style: italic; }
+    .hw-beat p { color: var(--text-dim); font-weight: 300; font-size: 1.05rem; line-height: 1.8; margin-bottom: 1rem; }
+    .hw-beat p strong { color: var(--cream); font-weight: 400; }
+    .hw-turn { color: var(--cream) !important; font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 1.45rem !important; line-height: 1.5 !important; margin: 1.75rem 0 !important; }
+    .hw-card { margin: 1.75rem 0 0.5rem; padding: 1.5rem 1.6rem; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; background: rgba(255,255,255,0.025); }
+    .hw-card-label { display: block; font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+    .hw-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1.25rem; }
+    .hw-stat b { display: block; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 2.8rem; line-height: 1; color: var(--cream); }
+    .hw-stat span { display: block; margin-top: 0.4rem; font-size: 0.9rem; color: var(--text-dim); font-weight: 300; line-height: 1.5; }
+    .hw-swap { list-style: none; display: grid; gap: 0.9rem; }
+    .hw-swap li { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0.75rem; align-items: baseline; font-size: 0.95rem; font-weight: 300; line-height: 1.5; }
+    .hw-swap .was { color: var(--text-dim); text-decoration: line-through; text-decoration-color: rgba(219,150,85,0.6); }
+    .hw-swap .arrow { color: var(--gold); }
+    .hw-swap .now { color: var(--cream); }
+    .hw-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .hw-chips span { padding: 0.45rem 0.95rem; border: 1px solid rgba(219,150,85,0.4); border-radius: 999px; color: var(--cream); font-size: 0.9rem; font-weight: 300; }
+    .hw-code { margin: 0; font-family: Consolas, 'Courier New', monospace; font-size: 0.88rem; line-height: 1.7; color: var(--text-dim); overflow-x: auto; white-space: pre; }
+    .hw-code mark { background: rgba(219,150,85,0.18); color: var(--cream); border-radius: 4px; padding: 0.05rem 0.3rem; }
+    .hw-rules { list-style: none; counter-reset: rule; display: grid; gap: 0.6rem; margin-bottom: 1.5rem; }
+    .hw-rules li { counter-increment: rule; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); color: var(--cream); font-weight: 300; line-height: 1.55; }
+    .hw-rules li::before { content: counter(rule); color: var(--gold); font-size: 0.85rem; padding-top: 0.15rem; }
+    .hw-readings { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--cream); font-weight: 300; }
+    .hw-readings i { font-style: normal; color: var(--gold); font-size: 1.2rem; }
+    .hw-learned { list-style: none; display: grid; gap: 0.75rem; }
+    .hw-learned li { color: var(--text-dim); font-weight: 300; line-height: 1.6; font-size: 0.95rem; }
+    .hw-learned li strong { color: var(--cream); font-weight: 400; }
+    .hw-end { padding-left: 3rem; }
+    .hw-end h3 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 1.9rem; color: var(--cream); margin-bottom: 1rem; }
+    .hw-end p { color: var(--text-dim); font-weight: 300; line-height: 1.8; margin-bottom: 1.25rem; }
+    .hw-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .hw-links button { display: inline-flex; align-items: center; min-height: 40px; padding: 0.35rem 0.95rem; border-radius: 999px; background: none; border: 1px solid rgba(219,150,85,0.4); color: var(--cream); font: inherit; font-size: 0.88rem; cursor: pointer; }
+    .hw-links button:hover { border-color: var(--gold); }
+    @media (max-width: 900px) {
+      .hw-layout { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 1.5rem; }
+      .hw-rail { display: none; }
+    }
+    @media (max-width: 640px) {
+      .hw-beat { padding: 0 0 4rem 2rem; }
+      .hw-end { padding-left: 2rem; }
+      .hw-card { padding: 1.25rem 1.1rem; }
+      .hw-swap li { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+      .hw-swap .arrow { display: none; }
+      .hw-stat b { font-size: 2.3rem; }
+      .hw-code { font-size: 0.8rem; }
+    }
+
+    .hw-chain { list-style: none; display: grid; gap: 0; counter-reset: st; }
+    .hw-chain li { counter-increment: st; position: relative; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); padding: 0.85rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .hw-chain li:last-child { border-bottom: none; }
+    .hw-chain li::before { content: counter(st, decimal-leading-zero); color: var(--gold); font-size: 0.8rem; letter-spacing: 0.1em; padding-top: 0.3rem; }
+    .hw-chain b { display: inline-block; color: var(--cream); font-weight: 400; font-size: 1.05rem; margin-right: 0.6rem; }
+    .hw-chain code { font-family: Consolas, 'Courier New', monospace; font-size: 0.8rem; color: var(--gold); background: rgba(219,150,85,0.1); padding: 0.1rem 0.45rem; border-radius: 6px; }
+    .hw-chain span { display: block; margin-top: 0.25rem; color: var(--text-dim); font-weight: 300; font-size: 0.95rem; line-height: 1.55; }
+    .hw-split { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .hw-split h4 { font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 400; margin-bottom: 0.6rem; }
+    .hw-split p { font-size: 0.95rem !important; margin: 0 !important; line-height: 1.6 !important; }
+    .hw-cases { display: grid; gap: 1.25rem; }
+    .hw-cases h4 { color: var(--cream); font-weight: 400; font-size: 1rem; margin-bottom: 0.35rem; }
+    .hw-cases p { font-size: 0.95rem !important; margin: 0 !important; line-height: 1.65 !important; }
+    .hw-note { font-size: 0.92rem !important; }
+    .hw-more { margin-top: 1rem; }
+    .m-sec { margin-top: 1.75rem; }
+    .m-sec-label { display: block; font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+    .m-sec p, .m-sec li { color: var(--text-dim); font-size: 1rem; line-height: 1.7; font-weight: 300; }
+    .m-sec ul { padding-left: 1.1rem; display: grid; gap: 0.5rem; }
+    .m-sec strong { color: var(--cream); font-weight: 400; }
+    .m-sec pre { margin-top: 0.75rem; padding: 1rem 1.1rem; border-radius: 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); font-family: Consolas, 'Courier New', monospace; font-size: 0.85rem; line-height: 1.7; color: var(--text-dim); overflow-x: auto; }
+    .m-sec pre mark { background: rgba(219,150,85,0.18); color: var(--cream); border-radius: 4px; padding: 0 0.3rem; }
+    .m-sec .hw-links { margin-top: 0.75rem; }
+    @media (max-width: 640px) { .hw-split { grid-template-columns: 1fr; } }
+
     /* ─── OPENCLAW JOURNEY ─── */
     #openclaw {
       position: relative;
@@ -682,6 +773,13 @@
       font-style: italic;
     }
 
+    .oc-title .oc-title-sub {
+      display: block;
+      margin-top: 0.75rem;
+      font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+      line-height: 1.35;
+    }
+
     .oc-subtitle {
       color: var(--text-dim);
       font-size: 1.1rem;
@@ -691,217 +789,7 @@
       margin: 0 auto;
     }
 
-    .journey-timeline {
-      position: relative;
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 2rem 2rem;
-    }
-
-    .journey-timeline::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: 1px;
-      background: linear-gradient(180deg, transparent, rgba(226, 183, 100, 0.3), transparent);
-      transform: translateX(-50%);
-    }
-
-    .j-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      width: 100%;
-      margin-bottom: 6rem;
-      position: relative;
-    }
-
-    .j-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .j-item.right {
-      flex-direction: row-reverse;
-    }
-
-    .j-content {
-      width: 45%;
-    }
-
-    .j-item.left .j-content {
-      text-align: right;
-      padding-right: 3.5rem;
-    }
-
-    .j-item.right .j-content {
-      text-align: left;
-      padding-left: 3.5rem;
-    }
-
-    .j-dot {
-      position: absolute;
-      left: 50%;
-      top: 15px;
-      transform: translate(-50%, -50%);
-      width: 12px;
-      height: 12px;
-      background: var(--gold);
-      border-radius: 50%;
-      box-shadow: 0 0 20px rgba(226, 183, 100, 0.6), 0 0 0 6px rgba(226, 183, 100, 0.1);
-      z-index: 2;
-    }
-
-    .j-chapter {
-      font-size: 0.7rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 0.8rem;
-      display: block;
-    }
-
-    .j-content h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.8rem;
-      font-weight: 400;
-      color: var(--cream);
-      margin-bottom: 1.2rem;
-    }
-
-    .j-content p {
-      color: var(--text-dim);
-      font-size: 1rem;
-      line-height: 1.8;
-      font-weight: 300;
-    }
-
-    .oc-details-btn {
-      margin-top: 1.2rem;
-      font-size: 0.8rem;
-      letter-spacing: 0.05em;
-      color: var(--gold);
-      background: rgba(226, 183, 100, 0.05);
-      border: 1px solid rgba(226, 183, 100, 0.2);
-      padding: 0.6rem 1.4rem;
-      border-radius: 100px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      transition: all 0.3s;
-    }
-
-    .oc-details-btn:hover {
-      background: rgba(226, 183, 100, 0.15);
-      transform: translateY(-2px);
-      box-shadow: 0 5px 15px rgba(226, 183, 100, 0.1);
-    }
-    
-    .ch4-projects {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      margin-top: 1.8rem;
-    }
-
-    .mini-project-card {
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 1.2rem 1.5rem;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
-      text-align: left;
-    }
-
-    .mini-project-card:hover {
-      background: rgba(226, 183, 100, 0.05);
-      border-color: rgba(226, 183, 100, 0.4);
-      transform: translateX(-5px);
-    }
-
-    .j-item.right .mini-project-card:hover {
-      transform: translateX(5px);
-    }
-
-    .mini-project-card h4 {
-      color: var(--cream);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 1.1rem;
-      margin-bottom: 0.4rem;
-      font-weight: 500;
-    }
-
-    .mini-project-card p {
-      font-size: 0.9rem !important;
-      color: var(--text-dim);
-      line-height: 1.5 !important;
-      margin-bottom: 0.8rem;
-    }
-
-    .mini-project-card .read-more {
-      font-size: 0.8rem;
-      color: var(--gold);
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      display: inline-block;
-      transition: color 0.3s;
-    }
-
     /* OpenClaw Limitations Box */
-    .limitations-box {
-      max-width: 800px;
-      margin: 4rem auto 0;
-      padding: 2rem;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(226, 183, 100, 0.15);
-      border-radius: 16px;
-      position: relative;
-    }
-    
-    .limitations-box h4 {
-      color: var(--gold);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 1rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 1rem;
-    }
-    
-    .limitations-box p.note {
-      font-size: 0.85rem;
-      color: var(--text-dim);
-      margin-bottom: 1.5rem;
-      font-style: italic;
-    }
-
-    .limitations-list {
-      list-style: none;
-      padding-left: 0;
-    }
-
-    .limitations-list li {
-      position: relative;
-      padding-left: 1.5rem;
-      margin-bottom: 0.8rem;
-      color: var(--text-light);
-      line-height: 1.6;
-      font-weight: 300;
-      font-size: 0.95rem;
-    }
-
-    .limitations-list li::before {
-      content: '✕';
-      position: absolute;
-      left: 0;
-      top: 0.1rem;
-      color: rgba(226, 183, 100, 0.6);
-      font-size: 0.8rem;
-    }
 
     /* ─── CONTACT SECTION (Let's Connect Block) ─── */
     .contacts { 
@@ -942,15 +830,14 @@
    
     .row-email::before  { background: rgba(74,158,255,0.05); }
     .row-li::before     { background: rgba(110,231,183,0.05); }
-    .row-motto::before  { background: rgba(196,181,253,0.05); }
-   
+
     .row-left { display: flex; flex-direction: column; gap: 4px; position: relative; z-index: 1; }
    
     .row-type {
-      font-size: 10px;
+      font-size: 12px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: rgba(248, 250, 252, 0.4);
+      color: rgba(248, 250, 252, 0.55);
       transition: color 0.25s;
     }
     .contact-row:hover .row-type { color: rgba(248, 250, 252, 0.65); }
@@ -965,20 +852,6 @@
    
     .row-email:hover  .row-value { color: #4a9eff; }
     .row-li:hover     .row-value { color: #6ee7b7; }
-    .row-motto:hover  .row-value { color: #c4b5fd; }
-   
-    .row-arrow {
-      position: relative; z-index: 1;
-      font-size: 14px;
-      color: rgba(248, 250, 252, 0.4);
-      transition: color 0.25s, transform 0.25s cubic-bezier(0.4,0,0.2,1);
-    }
-    .contact-row:hover .row-arrow {
-      transform: translate(3px, -3px);
-    }
-    .row-email:hover  .row-arrow { color: #4a9eff; }
-    .row-li:hover     .row-arrow { color: #6ee7b7; }
-    .row-motto:hover  .row-arrow { color: #c4b5fd; }
 
     /* MODAL */
     .modal-overlay {
@@ -1106,90 +979,7 @@
       color: var(--accent);
     }
 
-    /* FULL SCREEN VISION PAGE OVERLAY */
-    .vision-page-wrapper {
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background: var(--bg-dark);
-      z-index: 10000;
-      overflow-y: auto;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(30px);
-      transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-    }
-    .vision-page-wrapper.active {
-      opacity: 1;
-      pointer-events: all;
-      transform: translateY(0);
-    }
-    .vision-nav {
-      padding: 2rem 4rem;
-      border-bottom: 1px solid var(--glass-border);
-      background: rgba(3, 6, 16, 0.8);
-      backdrop-filter: blur(10px);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-    .vision-close {
-      background: none; border: none;
-      color: var(--text-dim);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.95rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      transition: color 0.3s;
-    }
-    .vision-close svg { width: 18px; height: 18px; }
-    .vision-close:hover { color: var(--accent); }
-    .vision-content {
-      max-width: 800px;
-      margin: 6rem auto 10rem;
-      padding: 0 2rem;
-      position: relative;
-      z-index: 2;
-    }
-    .vision-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(3rem, 6vw, 4.5rem);
-      font-weight: 300;
-      color: var(--cream);
-      margin-bottom: 2.5rem;
-      line-height: 1.1;
-    }
-    .vision-title em { color: var(--accent); font-style: italic; }
-    .vision-lead {
-      font-size: 1.25rem;
-      color: var(--cream);
-      line-height: 1.6;
-      font-weight: 400;
-      margin-bottom: 3rem;
-      padding-bottom: 2rem;
-      border-bottom: 1px solid var(--glass-border);
-    }
-    .vision-body p {
-      color: var(--text-dim);
-      font-size: 1.1rem;
-      line-height: 1.8;
-      font-weight: 300;
-      margin-bottom: 2rem;
-    }
-    
-    /* Background Glow for Vision Page */
-    .vision-bg-glow {
-      position: absolute;
-      top: 20%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 60vw;
-      height: 60vw;
-      background: radial-gradient(circle, rgba(13, 37, 64, 0.4) 0%, transparent 70%);
-      pointer-events: none;
-      z-index: 0;
-    }
+    html, body { overflow-x: clip; }
 
     /* SCROLL REVEAL */
     .reveal {
@@ -1266,27 +1056,16 @@
         z-index: 999;
       }
       .nav-links.active { right: 20px; }
+      .nav-links { gap: 0.5rem; }
+      .nav-links a { display: block; padding: 0.85rem 1rem; text-align: center; }
       .menu-toggle.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
       .menu-toggle.active span:nth-child(2) { opacity: 0; }
       .menu-toggle.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
-      
-      .journey-timeline::before { left: 24px; }
-      .j-item, .j-item.right {
-        flex-direction: column;
-        align-items: flex-start;
-        margin-bottom: 4.5rem;
-      }
-      .j-content, .j-item.left .j-content, .j-item.right .j-content {
-        width: 100%; text-align: left; padding-left: 60px; padding-right: 0;
-      }
-      .j-dot { left: 24px; top: 15px; transform: translate(-50%, 0); }
+
       footer { flex-direction: column; align-items: flex-start; padding: 3rem 2rem; }
-      .modal-content { padding: 2.5rem 2rem; }
-      
-      .mini-project-card:hover { transform: translateY(-3px) !important; }
-      
-      .vision-nav { padding: 1.5rem 2rem; }
-      .vision-content { margin: 4rem auto 6rem; }
+      .modal-content { padding: 0; }
+      .modal-body-wrapper { padding: 2.5rem 2rem; }
+
     }
 
     @media (max-width: 768px) {
@@ -1313,9 +1092,8 @@
       }
 
       /* Mobile Performance Tweaks */
-      .stars-small, .stars-large { display: none !important; animation: none !important; }
+
       .noise-overlay { display: none !important; }
-      .bg-glow-blue, .bg-glow-teal, .bg-glow-cyan { animation: none !important; }
 
       .section-inner { padding: 5rem 1.5rem; }
       .hero-title-main { font-size: 3rem; }
@@ -1351,7 +1129,7 @@
         line-height: 1.3;
       }
       .project-card .project-category {
-        font-size: 0.6rem;
+        font-size: 0.75rem;
         margin-bottom: 0.2rem;
       }
       .project-card .tech-stack {
@@ -1365,16 +1143,6 @@
       }
 
       /* Contact Channels Symmetry Fix */
-      .contact-channels {
-        flex-direction: column;
-        align-items: stretch;
-        width: 100%;
-        gap: 1rem;
-      }
-      .channel-item {
-        width: 100%;
-        justify-content: flex-start;
-      }
 
       /* Full-screen Modal for Mobile */
       .modal-overlay {
@@ -1385,9 +1153,10 @@
         max-height: 100%;
         height: 100%;
         border-radius: 0;
-        padding: 5rem 1.5rem 3rem;
+        padding: 0;
         border: none;
       }
+      .modal-body-wrapper { padding: 5rem 1.5rem 3rem; }
       .modal-close {
         position: fixed;
         top: 1rem;
@@ -1422,7 +1191,7 @@
     </div>
     <ul class="nav-links">
       <li><a href="#projects">Projects</a></li>
-      <li><a href="#openclaw">OpenClaw</a></li>
+      <li><a href="#openclaw">How I work with AI</a></li>
       <li><a href="#connect" class="nav-cta">Let's Connect</a></li>
     </ul>
   </nav>
@@ -1451,7 +1220,7 @@
           <svg viewBox="0 0 24 24" class="arr-2" xmlns="http://www.w3.org/2000/svg">
             <path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path>
           </svg>
-          <span class="text">OpenClaw Journey</span>
+          <span class="text">How I work with AI</span>
           <span class="circle"></span>
           <svg viewBox="0 0 24 24" class="arr-1" xmlns="http://www.w3.org/2000/svg">
             <path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path>
@@ -1541,15 +1310,16 @@
           </div>
         </div>
         
-        <!-- AI Workflows -->
-        <div class="project-card glass-card reveal" data-category="workflow" onclick="openModal('proj13-data')">
+        <div class="project-card glass-card reveal" data-category="ai" onclick="openModal('openclaw-data')">
           <div class="glass-content" style="height: 100%; display: flex; flex-direction: column;">
-            <span class="project-category"><span class="highlight-ai">AI</span> Workflow</span>
-            <h3>Job Market Skill Analyzer</h3>
-            <div class="tech-stack" style="margin-top:0; margin-bottom: 1.5rem;"><span class="tech-pill">Gemini CLI</span><span class="tech-pill">Automation</span></div>
+            <span class="project-category"><span class="highlight-ai">AI</span> Agent</span>
+            <h3>OpenClaw Experiment</h3>
+            <div class="tech-stack" style="margin-top:0; margin-bottom: 1.5rem;"><span class="tech-pill">OpenClaw</span><span class="tech-pill">WhatsApp</span><span class="tech-pill">Raspberry Pi</span></div>
             <span class="view-project-btn">Explore Details ↗</span>
           </div>
         </div>
+
+        <!-- AI Workflows -->
 
         <!-- IoT & Edge -->
         <div class="project-card glass-card reveal" data-category="iot" onclick="openSlideModal('esp32')">
@@ -1587,7 +1357,33 @@
           </div>
         </div>
 
+        <div class="project-card glass-card reveal" data-category="iot" onclick="openModal('tv-data')">
+          <div class="glass-content" style="height: 100%; display: flex; flex-direction: column;">
+            <span class="project-category">IoT &amp; Edge</span>
+            <h3>TV Debloat</h3>
+            <div class="tech-stack" style="margin-top:0; margin-bottom: 1.5rem;"><span class="tech-pill">Android TV</span><span class="tech-pill">ADB</span></div>
+            <span class="view-project-btn">Explore Details ↗</span>
+          </div>
+        </div>
+
+        <div class="project-card glass-card reveal" data-category="iot" onclick="openModal('eink-data')">
+          <div class="glass-content" style="height: 100%; display: flex; flex-direction: column;">
+            <span class="project-category">IoT &amp; Edge</span>
+            <h3>E-ink Photo Frame</h3>
+            <div class="tech-stack" style="margin-top:0; margin-bottom: 1.5rem;"><span class="tech-pill">Raspberry Pi Zero</span><span class="tech-pill">Waveshare e-ink</span><span class="tech-pill">Python</span></div>
+            <span class="view-project-btn">Explore Details ↗</span>
+          </div>
+        </div>
+
         <!-- Experimental -->
+        <div class="project-card glass-card reveal" data-category="exp" onclick="openModal('drum-data')">
+          <div class="glass-content" style="height: 100%; display: flex; flex-direction: column;">
+            <span class="project-category">Experimental</span>
+            <h3>Drum Trainer</h3>
+            <div class="tech-stack" style="margin-top:0; margin-bottom: 1.5rem;"><span class="tech-pill">Android</span><span class="tech-pill">Microphone</span><span class="tech-pill">Claude Code</span></div>
+            <span class="view-project-btn">Explore Details ↗</span>
+          </div>
+        </div>
         <div class="project-card glass-card reveal" data-category="exp" onclick="openModal('proj12-data')">
           <div class="glass-content" style="height: 100%; display: flex; flex-direction: column;">
             <span class="project-category">Experimental</span>
@@ -1609,104 +1405,93 @@
     </div>
   </section>
 
-  <!-- OPENCLAW JOURNEY -->
+  <!-- HOW I WORK WITH AI -->
   <section id="openclaw" class="section">
     <div class="oc-intro reveal">
-      <span class="oc-eyebrow">THE OPENCLAW JOURNEY</span>
-      <h2 class="oc-title">Executing tasks beyond text.<br><em>Autonomous AI agent.</em></h2>
-      <p class="oc-subtitle">A locally hosted, always-on AI agent that bridges chat and action. Controlled via WhatsApp, it orchestrates multiple models and executes real system tasks — this project explores what it means to give an AI full system access.</p>
+      <span class="oc-eyebrow">HOW I WORK WITH AI</span>
+      <h2 class="oc-title">Directing AI<em class="oc-title-sub">Repeatable processes I currently follow when working with AI.</em></h2>
     </div>
 
-    <div class="journey-timeline">
-      <div class="j-item left reveal">
-        <div class="j-dot"></div>
-        <div class="j-content">
-          <span class="j-chapter"> · THE SETUP</span>
-          <h3>Tested on Edge hardware and consumer-grade GPU system</h3>
-          <p>Installed and configured OpenClaw across two different hardware environments to understand performance scaling and resource requirements.</p>
-          <div class="tech-stack" style="margin-top: 1rem; margin-bottom: 1.2rem;">
-            <span class="tech-pill">Raspberry Pi</span>
-            <span class="tech-pill">RTX 3050</span>
+    <div class="hw-layout">
+      <div class="hw-rail" role="navigation" aria-label="How I work with AI, jump to a step">
+        <span class="hw-rail-title">The workflow</span>
+        <a href="#hw-spec">Spec-driven workflow</a>
+        <a href="#hw-verify">Verify the plan</a>
+        <a href="#hw-agents">Parallel agents</a>
+        <a href="#hw-limits">Set limits</a>
+        <a href="#hw-test">Real-device testing</a>
+      </div>
+
+      <div class="hw-story">
+        <article id="hw-spec" class="hw-beat reveal">
+          <span class="hw-when">Before anything is built</span>
+          <h3>A spec-driven workflow.</h3>
+          <p>Using <strong>Matt Pocock's skills</strong>, Claude interviews me one question at a time until it understands what needs to be built. My answers become a clear spec, and every step after that works from the spec instead of a guess.</p>
+          <div class="hw-card">
+            <span class="hw-card-label">From idea to build</span>
+            <ol class="hw-chain">
+              <li><div><b>Grill</b><code>grill-me</code><span>Claude questions the idea until there are no gaps left.</span></div></li>
+              <li><div><b>Spec</b><code>write-a-prd</code><span>The answers become a written spec.</span></div></li>
+              <li><div><b>Plan</b><code>prd-to-plan</code><span>The spec becomes a plan, built up in phases.</span></div></li>
+              <li><div><b>Tasks</b><code>prd-to-issues</code><span>The plan is cut into small tasks that can each be built and checked on their own.</span></div></li>
+              <li><div><b>Build</b><span>Agents work through the tasks, and I check the result against the spec.</span></div></li>
+            </ol>
           </div>
-          <!-- Calls Multi-Slide Modal Setup -->
-          <button class="oc-details-btn" onclick="openSlideModal('ch1')">
-            <span>  Pi vs RTX  </span>
-            <svg style="width:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </button>
-        </div>
-      </div>
+          <p class="hw-more">I also use Jesse Vincent's Superpowers, and I've experimented with building my own skills.</p>
+        </article>
 
-      <div class="j-item right reveal">
-        <div class="j-dot"></div>
-        <div class="j-content">
-          <span class="j-chapter"> · The power of OpenClaw, in the palm of your hand.</span>
-          <h3> WhatsApp as chat interface .</h3>
-          <p>Connected OpenClaw to WhatsApp for  communication. Send a message and have the agent respond, execute tasks, or fetch information from anywhere. </p>
-          <button class="oc-details-btn" onclick="openModal('ch2-modal-data')">
-            <span> Caller ID Interaction</span>
-            <svg style="width:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </button>
-        </div>
-      </div>
+        <article id="hw-verify" class="hw-beat reveal">
+          <span class="hw-when">Before I approve the plan</span>
+          <h3>Verify generated plans.</h3>
+          <p>AI keeps getting better, and it still makes mistakes. A plan can read well and still head the wrong way. Checking plans before they run, instead of trusting them, is a habit I'm building.</p>
+          <p>On my e-ink photo frame, an old Raspberry Pi Zero could only be reached over one micro-USB cable, and it showed up as a serial port that wouldn't open. Claude Code's plan was to write its own driver for the USB connection.</p>
+          <p class="hw-turn">I stopped it, started over, and had it go through the official docs again.</p>
+          <p>Raspberry Pi's own signed USB driver got the Pi connected, and Waveshare's page for my exact board showed the display is powered through a different pin than the generic driver assumed. The fix was one number: the power pin went from 18 to 27.</p>
+          <div class="hw-card">
+            <span class="hw-card-label">Keeping the plan in view</span>
+            <p style="margin:0">When I lose track of what we already agreed, I ask with <strong>/btw</strong>, a side question Claude answers from the session without adding to the conversation. I don't spend tokens restating a plan that's already settled.</p>
+          </div>
+        </article>
 
-      <!-- Chapter 3 -->
-      <div class="j-item left reveal">
-        <div class="j-dot"></div>
-        <div class="j-content">
-          <span class="j-chapter">· Switching brains on the fly. </span>
-          <h3>AI Model evaluation .</h3>
-          <p>Benchmarked various AI models to evaluate what works best for the current hardware set up</p>
-          
-          <!-- Calls Multi-Slide Modal Setup -->
-          <button class="oc-details-btn" onclick="openSlideModal('ch3')">
-            <span>Hardware & Model Details</span>
-            <svg style="width:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Chapter 4 -->
-      <div class="j-item right reveal">
-        <div class="j-dot"></div>
-        <div class="j-content">
-          <span class="j-chapter"> TASK AUTOMATION</span>
-          <h3>Executing tasks beyond text.</h3>
-          <p>Here are the distinct projects I explored inside the OpenClaw environment.</p>
-          
-          <div class="ch4-projects">
-            <div class="mini-project-card" onclick="openModal('ch4-p1')">
-              <h4>System Control</h4>
-              <p>Relinquishing file system access, checking dependencies required for a project and installing libraries that are missing.</p>
-              <span class="read-more">Delve deeper ↗</span>
-            </div>
-            
-            <div class="mini-project-card" onclick="openModal('ch4-p2')">
-              <h4>Mutual Fund Tracker</h4>
-              <p>Scrapes a set of mutual funds, calculates total value based on units, and sends data daily via WhatsApp as a cron job. Allows chatting with AI for fund-specific news using the portfolio as context.</p>
-              <span class="read-more">Delve deeper ↗</span>
-            </div>
-            
-            <div class="mini-project-card" onclick="openModal('ch4-p3')">
-              <h4>Reddit Sports Scraper</h4>
-              <p>An intent-driven multi-step orchestration built to gather, synthesize, and format niche news directly to my device.</p>
-              <span class="read-more">Delve deeper ↗</span>
+        <article id="hw-agents" class="hw-beat reveal">
+          <span class="hw-when">While it builds</span>
+          <h3>Parallel agents where it's safe, one at a time where it matters.</h3>
+          <p>Experimenting with multi-agent builds taught me when to split the work and when not to.</p>
+          <div class="hw-card">
+            <div class="hw-split">
+              <div><h4>In parallel</h4><p>Units that don't share files and don't need each other's output. Each goes to its own agent in its own git worktree, and they merge back in waves.</p></div>
+              <div><h4>One after another</h4><p>The core of the app, and anything risky. Each module is built and reviewed before the next one builds on it.</p></div>
             </div>
           </div>
-        </div>
+          <p class="hw-more hw-note">When an agent finishes or needs me, a small hook changes the lights all over the house and the living-room TV sends a ping, so I'm not stuck at my computer.</p>
+        </article>
+
+        <article id="hw-limits" class="hw-beat reveal">
+          <span class="hw-when">When it touches something I own</span>
+          <h3>Setting limits before building.</h3>
+          <p>When I had Claude clean up my Sony TV, the rules came before any command:</p>
+          <ol class="hw-rules">
+            <li>Nothing gets uninstalled. Disable, don't delete.</li>
+            <li>Back up the TV's full state first.</li>
+            <li>Ask me before switching off any feature I might use.</li>
+            <li>Leave me one script that undoes everything.</li>
+          </ol>
+          <div class="hw-links"><button onclick="openModal('tv-data')">TV debloat project &rarr;</button></div>
+        </article>
+
+        <article id="hw-test" class="hw-beat reveal">
+          <span class="hw-when">Before I call it done</span>
+          <h3>Testing on real hardware, with a human in the loop.</h3>
+          <p>Some testing is better off not delegated to AI. Some things can't be tested in an emulator, because they depend on the phone's own sensors. So I install builds on my phone over wireless ADB and test them myself, instead of automating the testing completely.</p>
+          <div class="hw-card">
+            <div class="hw-cases">
+              <div><h4>Drum Trainer: the microphone</h4><p>The app listens to me practise on a pad, and audio delay differs by phone, pad and room. Playing a real pad showed timing was good but judging loudness wasn't reliable, so I cut it.</p></div>
+              <div><h4>Guided breathing: vibration</h4><p>Each breath is guided by vibration, and an emulator can't vibrate. I tuned the rhythm on my own phone until the exhale felt like a slow spin-down instead of a buzz.</p></div>
+            </div>
+          </div>
+          <div class="hw-links hw-more"><button onclick="openModal('drum-data')">Drum Trainer project &rarr;</button></div>
+        </article>
       </div>
-    </div>
-    
-    <!-- Limitations Block -->
-    <div class="limitations-box reveal">
-      <h4>Current Limitations & Learnings</h4>
-      <p class="note">Note: OpenClaw is constantly getting updates, so it's highly likely many of these constraints have been fixed by now.</p>
-      <ul class="limitations-list">
-        <li>Revealed the absolute limitations of single-shot prompts, proving the necessity of chained multi-agent workflows for complex tasks.</li>
-        <li>Browser automation operations kept failing or timing out during complex  interactions.</li>
-        <li>Smaller AI models mess up even simple tasks and is not consistent with the response.</li>
-        <li>Inconsistent API limits of the high quality AI models make it difficult to have a project be actually used on a day to day basis.</li>
-        <li>Live scraping APIs for job postings proved inconsistent; manual data entry provided significantly better results for skill analysis.</li>
-      </ul>
     </div>
   </section>
 
@@ -1732,12 +1517,6 @@
             </div>
           </a>
        
-          <a class="contact-row row-motto" href="vision.html">
-            <div class="row-left">
-              <span class="row-type">Philosophy</span>
-              <span class="row-value">Guiding systems that act</span>
-            </div>
-          </a>
         </div>
       </div>
     </div>
@@ -1910,55 +1689,6 @@
     </div>
 
     <!-- ─── AI WORKFLOWS ─── -->
-    <div id="proj13-data">
-      <span class="project-category"><span class="highlight-ai">AI</span> Workflow</span>
-      <h2 class="m-title">Job Market Skill Analyzer</h2>
-      <p class="m-desc">An automated pipeline that turns raw job postings into personalized learning roadmaps.</p>
-      <div class="tech-stack" style="margin-top:0; margin-bottom: 2rem;">
-        <span class="tech-pill">Gemini CLI</span><span class="tech-pill">Python</span><span class="tech-pill">Automation</span>
-      </div>
-      
-      <div style="display:flex;flex-direction:column;gap:0;">
-        <div style="display:flex;gap:16px;align-items:stretch;">
-          <div style="display:flex;flex-direction:column;align-items:center;width:36px;flex-shrink:0;">
-            <div style="width:36px;height:36px;border-radius:50%;background:rgba(94, 156, 242, 0.1);border:1px solid rgba(94, 156, 242, 0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-              <span style="font-size:0.9rem;font-weight:600;color:var(--accent);">1</span>
-            </div>
-            <div style="width:1px;background:rgba(94, 156, 242, 0.2);flex:1;margin:6px 0;"></div>
-          </div>
-          <div style="padding-bottom:24px;flex:1;">
-            <p style="margin:0 0 4px;font-size:1rem;font-weight:500;color:var(--cream);">Scrape live job postings</p>
-            <p style="margin:0;font-size:0.95rem;color:var(--text-dim);line-height:1.6;font-weight:300;">Attempts to scrape live industry listings to capture real-time trends. Note: Live scraping APIs proved inconsistent, so the system was optimized for manual data entry of job postings to achieve high-quality results.</p>
-          </div>
-        </div>
-        
-        <div style="display:flex;gap:16px;align-items:stretch;">
-          <div style="display:flex;flex-direction:column;align-items:center;width:36px;flex-shrink:0;">
-            <div style="width:36px;height:36px;border-radius:50%;background:rgba(52, 211, 153, 0.1);border:1px solid rgba(52, 211, 153, 0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-              <span style="font-size:0.9rem;font-weight:600;color:#34d399;">2</span>
-            </div>
-            <div style="width:1px;background:rgba(52, 211, 153, 0.2);flex:1;margin:6px 0;"></div>
-          </div>
-          <div style="padding-bottom:24px;flex:1;">
-            <p style="margin:0 0 4px;font-size:1rem;font-weight:500;color:var(--cream);">Extract core skill clusters</p>
-            <p style="margin:0;font-size:0.95rem;color:var(--text-dim);line-height:1.6;font-weight:300;">Semantic analysis via Gemini CLI identifies the skill groups that keep appearing — separating signal from noise in thousands of descriptions.</p>
-          </div>
-        </div>
-        
-        <div style="display:flex;gap:16px;align-items:stretch;">
-          <div style="display:flex;flex-direction:column;align-items:center;width:36px;flex-shrink:0;">
-            <div style="width:36px;height:36px;border-radius:50%;background:rgba(167, 139, 250, 0.1);border:1px solid rgba(167, 139, 250, 0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-              <span style="font-size:0.9rem;font-weight:600;color:#a78bfa;">3</span>
-            </div>
-          </div>
-          <div style="flex:1;">
-            <p style="margin:0 0 4px;font-size:1rem;font-weight:500;color:var(--cream);">Generate autonomous roadmap</p>
-            <p style="margin:0;font-size:0.95rem;color:var(--text-dim);line-height:1.6;font-weight:300;">A step-by-step roadmap is produced for each role — covering what to learn, in what order, and why it matters.</p>
-          </div>
-        </div>
-      </div>
-      
-    </div>
 
     <div id="proj5-data">
       <span class="project-category"><span class="highlight-ai">AI</span> Workflow</span>
@@ -2172,6 +1902,52 @@
         </div>
       </div>
       
+      <div class="m-sec"><span class="m-sec-label">Hi-res audio through a DAC</span><p>I stream Apple Music in Hi-Res Lossless through a USB DAC (a Crinear Protocol Max) to my headphones, on both my phone and my PC. Some sessions sounded worse than others, so instead of guessing I had Claude measure the whole chain: it read the phone's live audio path over wireless ADB while I played songs, then the PC's output settings.</p></div>
+      <div class="m-sec"><span class="m-sec-label">Where I steered</span><p>Claude first blamed Apple Music's settings. I said the app always showed the Hi-Res badge and my guess was resampling, so we checked that. Its readings then went back and forth (48 kHz, then 384 kHz, then 48 kHz again), so I stopped and made it test on the PC first, to get a clean baseline.</p></div>
+      <div class="m-sec"><span class="m-sec-label">What I learned</span><ul><li><strong>Apple Music</strong> picks its quality when it starts. It sometimes stuck to plain Lossless (48 kHz) for a whole session, and reopening it after the DAC was plugged in brought back 192 kHz.</li><li><strong>Android</strong> always mixes and converts. Dolby processing reshaped the sound, and a 192 kHz song reached the DAC at 384 kHz. Only apps that take direct control of the DAC (like FiiO Music) get around this.</li><li><strong>Windows</strong> mixes everything to one fixed rate unless an app uses exclusive mode. Spotify can't do that at all.</li></ul><p style="margin-top:0.75rem">None of these paths was bit-perfect for streaming, so I stopped there and kept a routine: plug in the DAC first, keep Dolby off, and reopen the app if the badge drops.</p></div>
+    </div>
+
+    <div id="drum-data">
+      <span class="project-category">Experimental</span>
+      <h2 class="m-title">Drum Trainer</h2>
+      <p class="m-desc">I wanted to practise drum rudiments on a pad with nothing but my phone: it plays a click, listens through the mic and tells me, live, whether each stroke was on time.</p>
+      <div class="tech-stack" style="margin-top:0; margin-bottom: 1rem;"><span class="tech-pill">Android</span><span class="tech-pill">Microphone</span><span class="tech-pill">Claude Code</span></div>
+      <div class="m-sec"><span class="m-sec-label">My call</span><p>Before building, Claude researched whether a phone mic could do this at all. It can, and the hard part is Android's audio delay rather than hearing the hits, so the app calibrates itself to each phone, pad and room. The first version judged both timing and loudness (accents and ghost notes).</p></div>
+      <div class="m-sec"><span class="m-sec-label">Where I steered</span><p>I tested it on my own phone with a real pad. Timing was good, but judging loudness wasn't reliable, the app closed whenever I missed a note, and the patterns were too dense for my tempo. So I cut the scope: timing only, and which hand plays each stroke is up to the player. Then I rebuilt it around a proper practice ladder.</p></div>
+      <div class="m-sec"><span class="m-sec-label">Result</span><p>It works on my phone. It covers 39 standard rudiments plus ones I write myself, and any 60-second run that's 90% on time moves the tempo up 5 BPM.</p></div>
+    </div>
+
+    <div id="tv-data">
+      <span class="project-category">IoT &amp; Edge</span>
+      <h2 class="m-title">TV Debloat</h2>
+      <p class="m-desc">My Sony Bravia (Google TV) was slow and full of ads. Before I opened a single app, only about 700 MB of its 3 GB of RAM was free.</p>
+      <div class="tech-stack" style="margin-top:0; margin-bottom: 1rem;"><span class="tech-pill">Android TV</span><span class="tech-pill">ADB</span></div>
+      <div class="m-sec"><span class="m-sec-label">My call</span><p>Nothing gets uninstalled. Back up the TV's full state first, ask me before any feature I might use is switched off, disable instead of delete, and leave me one script that undoes everything. Then replace the stock home screen with a minimal one: a dock of the apps I actually use, with nature photos rotating behind it. Claude used its built-in browser to fetch Google's Android tools.</p></div>
+      <div class="m-sec"><span class="m-sec-label">Result</span><p>38 packages disabled, from Sony's ad and telemetry services to features I never use (Assistant, AirPlay, the TV camera, tuner recording). A small custom home screen replaced Google TV's, and every step was checked with a screenshot from the TV. Free RAM went from about 700 MB to about 900 MB. The home screen opens instantly and there are no ads anywhere.</p></div>
+    </div>
+
+    <div id="eink-data">
+      <span class="project-category">IoT &amp; Edge</span>
+      <h2 class="m-title">E-ink Photo Frame</h2>
+      <p class="m-desc">A Waveshare 7.3" colour e-ink photo frame that was meant for different hardware, driven by an old Raspberry Pi Zero v1.3 with no Wi-Fi. The only way to reach it was its micro-USB cable. Plugged into my PC, the Pi showed up as a serial port that wouldn't open, and the frame stayed blank.</p>
+      <div class="tech-stack" style="margin-top:0; margin-bottom: 1rem;"><span class="tech-pill">Raspberry Pi Zero</span><span class="tech-pill">Waveshare e-ink</span><span class="tech-pill">Python</span></div>
+      <div class="m-sec"><span class="m-sec-label">My call</span><p>Make it work over that one micro-USB cable, with no monitor, no mini-HDMI and no OTG adapter, and manage the Pi from my laptop.</p></div>
+      <div class="m-sec"><span class="m-sec-label">Where I steered</span><p>Claude Code went down a path of writing its own driver for the USB connection. I stopped it, started over and had it go through the official docs again. Raspberry Pi's own signed USB driver got the Pi connected, and Waveshare's page for my exact board showed the display is powered through a different pin than the generic driver assumed. The fix was one number.</p><pre>RST_PIN  = 17
+DC_PIN   = 25
+CS_PIN   = 8
+BUSY_PIN = 24
+<mark>PWR_PIN  = 27   # generic driver: 18</mark>
+MOSI_PIN = 10
+SCLK_PIN = 11</pre></div>
+      <div class="m-sec"><span class="m-sec-label">Result</span><p>The frame works, and it now runs a slideshow of my photos.</p></div>
+    </div>
+
+    <div id="openclaw-data">
+      <span class="project-category"><span class="highlight-ai">AI</span> Agent</span>
+      <h2 class="m-title">OpenClaw Experiment</h2>
+      <p class="m-desc">An always-on AI agent, run on a Raspberry Pi and on an RTX 3050 PC and controlled over WhatsApp. It sent me a daily update on my mutual fund portfolio, and in a WhatsApp group with friends, who knew it was a bot, it chatted about news on each person's interests.</p>
+      <div class="tech-stack" style="margin-top:0; margin-bottom: 1rem;"><span class="tech-pill">OpenClaw</span><span class="tech-pill">WhatsApp</span><span class="tech-pill">Raspberry Pi</span><span class="tech-pill">RTX 3050</span></div>
+      <div class="m-sec"><span class="m-sec-label">Details</span><div class="hw-links"><button onclick="openSlideModal('ch1')">Pi vs RTX</button><button onclick="openSlideModal('ch3')">Hardware and models</button><button onclick="openModal('ch2-modal-data')">Knowing who's texting</button><button onclick="openModal('ch4-p1')">System control</button><button onclick="openModal('ch4-p2')">Mutual fund tracker</button><button onclick="openModal('ch4-p3')">Reddit sports scraper</button></div></div>
     </div>
 
     <!-- ─── EXPERIMENTAL ─── -->
@@ -2417,25 +2193,6 @@
     </div>
   </div>
 
-  <!-- FULL SCREEN VISION PAGE OVERLAY -->
-  <div id="vision-page" class="vision-page-wrapper">
-    <div class="vision-bg-glow"></div>
-    <div class="vision-nav">
-      <button class="vision-close" onclick="closeVisionPage()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
-        Back to Home
-      </button>
-    </div>
-    <div class="vision-content">
-      <h1 class="vision-title">Guiding Systems <em>That Act</em></h1>
-      <p class="vision-lead">We’re moving toward systems that improve with less intervention—where the role shifts from prompting to oversight.</p>
-      <div class="vision-body">
-        <p>With frameworks like OpenClaw, Gemini CLI, Claude Code, and Perplexity Computer, access is expanding—from standard chat prompts to full system interaction. The barrier between natural language and local operating system control is rapidly dissolving.</p>
-        <p>As these systems move toward greater autonomy, I’m focused on learning how to work alongside them—evaluating outputs, managing behavior, and building workflows that hold up in practice.</p>
-        <p>The goal is to get better at guiding and orchestrating systems that are becoming more capable—requiring less direct input, but demanding more responsibility in how they’re used.</p>
-      </div>
-    </div>
-  </div>
 
   <footer>
     <a href="#" class="footer-logo">Ryan <span>Julius</span></a>
@@ -2556,21 +2313,26 @@
       document.body.style.overflow = '';
     }
     
+    // How I work with AI: highlight the step being read
+    (function () {
+      var links = document.querySelectorAll('.hw-rail a');
+      if (!links.length || !('IntersectionObserver' in window)) return;
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          links.forEach(function (l) { l.classList.toggle('is-active', l.getAttribute('href') === '#' + en.target.id); });
+        });
+      }, { rootMargin: '-40% 0px -55% 0px' });
+      document.querySelectorAll('.hw-beat').forEach(function (b) { obs.observe(b); });
+    })();
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && document.getElementById('project-modal').classList.contains('active')) closeModal();
+    });
+
     document.getElementById('project-modal').addEventListener('click', function (e) {
       if (e.target === this) closeModal();
     });
-
-    // ─── VISION PAGE CONTROLS ───
-    function openVisionPage() {
-      document.getElementById('vision-page').classList.add('active');
-      document.body.style.overflow = 'hidden';
-      document.getElementById('vision-page').scrollTop = 0;
-    }
-
-    function closeVisionPage() {
-      document.getElementById('vision-page').classList.remove('active');
-      document.body.style.overflow = '';
-    }
 
     // ─── MULTI-SLIDE MODAL LOGIC ───
     let currentSlide = 0;
@@ -2885,27 +2647,15 @@
 
     // ─── AURORA SCROLL OBSERVER ───
     const auroraBg = document.getElementById('aurora-tri');
-    const explosionContainer = document.getElementById('explosion-container');
-    const rings = explosionContainer.querySelectorAll('.ring');
-
-    function triggerRingBurst() {
-      rings.forEach(ring => {
-        ring.classList.remove('fire');
-        // Force reflow
-        void ring.offsetWidth;
-        ring.classList.add('fire');
-      });
-    }
-
     // Define specific color palettes for each main section of the site
     const scenes = [
       { 
         id: 'hero', 
-        colors: ['rgba(74,143,255,0.4)', 'rgba(0,229,196,0.3)', 'rgba(255,85,85,0.25)', 'rgba(212,168,83,0.2)'] 
+        colors: ['rgba(74,143,255,0.4)', 'rgba(0,229,196,0.3)', 'rgba(85,153,255,0.25)', 'rgba(212,168,83,0.2)'] 
       },
       { 
         id: 'projects', 
-        colors: ['rgba(122,184,255,0.3)', 'rgba(192,82,74,0.25)', 'rgba(212,168,83,0.2)', 'rgba(122,184,255,0.15)'] 
+        colors: ['rgba(122,184,255,0.3)', 'rgba(255,185,115,0.25)', 'rgba(212,168,83,0.2)', 'rgba(122,184,255,0.15)'] 
       },
       { 
         id: 'openclaw', // Amber / Gold theme to match the OpenClaw section
@@ -2913,7 +2663,7 @@
       },
       { 
         id: 'connect', // Vibrant Teal / Blue theme to close out the page
-        colors: ['rgba(0,229,196,0.4)', 'rgba(74,143,255,0.3)', 'rgba(255,85,85,0.25)', 'rgba(0,229,196,0.2)'] 
+        colors: ['rgba(0,229,196,0.4)', 'rgba(74,143,255,0.3)', 'rgba(255,190,120,0.25)', 'rgba(0,229,196,0.2)'] 
       }
     ];
 
