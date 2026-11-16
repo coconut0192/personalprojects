@@ -329,7 +329,7 @@
       line-height: 1.2em;
       display: block;
       white-space: nowrap;
-      background: linear-gradient(90deg, #6BBFA8, #A8F0D0, #7FD4E8, #6BBFA8);
+      background: linear-gradient(90deg, var(--w, #6BBFA8), var(--w2, #A8F0D0), var(--w, #6BBFA8));
       background-size: 200% auto;
       animation: flow-gradient 5s linear infinite;
       -webkit-background-clip: text;
@@ -1169,6 +1169,126 @@
         font-size: 2rem;
       }
     }
+    /* ─── PROJECT CARD VISUALS (animated line drawings, one per project) ─── */
+    .project-card { --c: var(--accent); }
+    .project-card[data-category="workflow"] { --c: #5fd4b4; }
+    .project-card[data-category="iot"] { --c: #db9655; }
+    .project-card[data-category="exp"] { --c: #a78bfa; }
+    .project-card .glass-content { height: auto !important; flex: 1; } .project-card { min-height: 0; }
+    .pv {
+      position: relative; z-index: 2;
+      margin: -2.2rem -2.2rem 1.6rem;
+      border-bottom: 1px solid var(--glass-border);
+      background: radial-gradient(120% 150% at 88% 0%, color-mix(in srgb, var(--c) 13%, transparent), transparent 62%), rgba(255, 255, 255, 0.012);
+    }
+    .pv svg { display: block; width: 100%; height: auto; }
+    .pv svg * { transform-box: fill-box; }
+    .pv .l, .pv .d, .pv .a, .pv .g, .pv .k, .pv .ka { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.4; }
+    .pv .l { stroke: rgba(248, 250, 252, 0.55); }
+    .pv .d { stroke: rgba(248, 250, 252, 0.22); }
+    .pv .a { stroke: var(--c); }
+    .pv .g { stroke: var(--gold); }
+    .pv .k { stroke: rgba(248, 250, 252, 0.2); stroke-width: 3; }
+    .pv .ka { stroke: var(--c); stroke-width: 3; }
+    .pv .f { fill: var(--c); }
+    .pv .fd { fill: rgba(248, 250, 252, 0.16); }
+    .pv .fc { fill: rgba(248, 250, 252, 0.3); }
+    .pv .fg { fill: var(--gold); }
+    .pv .tile { fill: color-mix(in srgb, var(--c) 22%, transparent); stroke: var(--c); stroke-width: 1.2; }
+    .pv .hl { fill: color-mix(in srgb, var(--c) 18%, transparent); }
+    .pv text { font-family: Consolas, 'Courier New', monospace; font-size: 9px; fill: rgba(248, 250, 252, 0.75); }
+    .pv .ta { fill: var(--c); }
+    .pv .sm { font-size: 7px; }
+    .pv .td { fill: rgba(248, 250, 252, 0.42); }
+    .pv .tg { fill: var(--gold); }
+    .pv .serif { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 30px; fill: var(--cream); }
+    .pv .num { font-family: 'Cormorant Garamond', serif; font-size: 28px; fill: var(--cream); }
+
+    .pv .on { animation: pv-on var(--d, 8s) var(--t, 0s) both infinite; }
+    .pv .off { animation: pv-off var(--d, 8s) var(--t, 0s) both infinite; }
+    .pv .tog { animation: pv-tog var(--d, 8s) var(--t, 0s) both infinite; }
+    .pv .draw { stroke-dasharray: 1; animation: pv-draw var(--d, 8s) var(--t, 0s) both infinite; }
+    .pv .grow { transform-origin: left center; animation: pv-grow var(--d, 8s) var(--t, 0s) both infinite; }
+    .pv .flow { animation: pv-flow var(--d, 8s) var(--t, 0s) both infinite; }
+    .pv .stream { animation: pv-stream var(--d, 2.4s) var(--t, 0s) linear both infinite; }
+    .pv .pulse { animation: pv-pulse var(--d, 1.6s) var(--t, 0s) ease-in-out infinite; }
+    .pv .eq { transform-origin: center bottom; animation: pv-eq var(--d, 1.1s) var(--t, 0s) ease-in-out infinite; }
+    .pv .eqc { transform-origin: center; animation: pv-eq var(--d, 1.1s) var(--t, 0s) ease-in-out infinite; }
+    .pv .wob { transform-origin: left center; animation: pv-wob var(--d, 3s) var(--t, 0s) ease-in-out infinite; }
+    .pv .beat { transform-origin: center; animation: pv-beat var(--d, 1.2s) ease-in-out infinite; }
+    .pv .sweep { transform-origin: center; animation: pv-sweep var(--d, 6s) ease-in-out infinite; }
+    .pv .march { stroke-dasharray: 3 5; animation: pv-march 1s linear infinite; }
+    .pv .play { animation: pv-play var(--d, 12s) linear infinite; }
+    .pv .clip { animation: pv-clip var(--d, 12s) linear infinite; }
+
+    @keyframes pv-on { 0% { opacity: 0; } 6%, 82% { opacity: 1; } 92%, 100% { opacity: 0; } }
+    @keyframes pv-off { 0% { opacity: 1; } 6%, 82% { opacity: 0.16; } 92%, 100% { opacity: 1; } }
+    @keyframes pv-tog { 0% { transform: translateX(0); } 6%, 82% { transform: translateX(-12px); } 92%, 100% { transform: translateX(0); } }
+    @keyframes pv-draw { 0% { stroke-dashoffset: 1; opacity: 0; } 1% { stroke-dashoffset: 1; opacity: 1; } 8%, 82% { stroke-dashoffset: 0; opacity: 1; } 92%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @keyframes pv-grow { 0% { transform: scaleX(0); opacity: 1; } 18%, 82% { transform: scaleX(1); opacity: 1; } 92%, 100% { transform: scaleX(1); opacity: 0; } }
+    @keyframes pv-flow { 0% { transform: translate(0, 0); opacity: 0; } 3% { opacity: 1; } 16% { transform: translate(var(--dx, 0px), var(--dy, 0px)); opacity: 1; } 20%, 100% { transform: translate(var(--dx, 0px), var(--dy, 0px)); opacity: 0; } }
+    @keyframes pv-stream { 0% { transform: translate(0, 0); opacity: 0; } 15%, 85% { opacity: 1; } 100% { transform: translate(var(--dx, 0px), var(--dy, 0px)); opacity: 0; } }
+    @keyframes pv-pulse { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+    @keyframes pv-eq { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
+    @keyframes pv-wob { 0%, 100% { transform: scaleX(0.4); } 50% { transform: scaleX(1); } }
+    @keyframes pv-beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+    @keyframes pv-sweep { 0%, 100% { transform: rotate(var(--r0, -75deg)); } 45% { transform: rotate(var(--r1, 55deg)); } 60% { transform: rotate(20deg); } 75% { transform: rotate(48deg); } }
+    @keyframes pv-march { from { stroke-dashoffset: 16; } to { stroke-dashoffset: 0; } }
+    @keyframes pv-play { from { transform: translateX(0); } to { transform: translateX(var(--dx, 0px)); } }
+    @keyframes pv-clip { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+    /* Hero: one drawing that changes with the rotating word, and a staggered entrance */
+    .pv.hero-pv { margin: 0 auto 1.75rem; max-width: 400px; aspect-ratio: 320 / 150; border: 0; background: none; transition: opacity 0.35s ease; }
+    .pv.hero-pv.is-swapping { opacity: 0; }
+    .hero-content.reveal { opacity: 1; transform: none; }
+    .hero-content > * { opacity: 0; transform: translateY(24px); transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+    .hero-content.visible > * { opacity: 1; transform: none; }
+    .hero-content.visible > :nth-child(2) { transition-delay: 0.12s; }
+    .hero-content.visible > :nth-child(3) { transition-delay: 0.26s; }
+    .hero-content.visible > :nth-child(4) { transition-delay: 0.4s; }
+    .hero-content.visible > :nth-child(5) { transition-delay: 0.54s; }
+    @media (prefers-reduced-motion: reduce) { .hero-content > * { transition: none; } }
+
+    /* Modal: list of pages that open further detail */
+    .m-list { display: flex; flex-direction: column; margin-top: 0.75rem; border-top: 1px solid rgba(255,255,255,0.08); }
+    .m-row { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; width: 100%; padding: 1rem 0.75rem; background: none; border: 0; border-bottom: 1px solid rgba(255,255,255,0.08); color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background 0.25s, padding-left 0.25s; }
+    .m-row-text { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+    .m-row b { color: var(--cream); font-weight: 500; font-size: 1.02rem; }
+    .m-row-text span { color: var(--text-dim); font-weight: 300; font-size: 0.92rem; line-height: 1.5; }
+    .m-row-arrow { flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(94,156,242,0.4); color: var(--accent); transition: transform 0.25s, background 0.25s, color 0.25s; }
+    .m-row:hover, .m-row:focus-visible { background: rgba(94,156,242,0.07); padding-left: 1.1rem; outline: none; }
+    .m-row:hover .m-row-arrow, .m-row:focus-visible .m-row-arrow { transform: translateX(4px); background: var(--accent); color: var(--bg-dark); }
+
+    /* Daily Word: the audio settles when it stops */
+    .pv .env { transform-origin: center bottom; transition: transform 0.9s ease, opacity 0.9s ease; }
+    .pv .arcs { transition: opacity 0.9s ease; }
+    .pv .quiet .env { transform: scaleY(0); opacity: 0; }
+    .pv .quiet .arcs { opacity: 0.25; }
+
+    /* Hero intro: first sentence on one line, second sentence below it */
+    .hero-lede { max-width: none; margin: 2.75rem auto 0; }
+    #hero { padding: 7.5rem 2rem 9rem; }
+    .hero-lede span { display: block; }
+    @media (min-width: 900px) { .hero-lede span { white-space: nowrap; } }
+
+    /* Only animate cards that are on screen */
+    .project-card:not(.visible) .pv * { animation-play-state: paused !important; }
+    @media (prefers-reduced-motion: reduce) { .pv * { animation: none !important; } }
+
+    /* Card text: title sits under the visual, pills and link sit together at the bottom */
+    .project-card { padding-bottom: 1.7rem; }
+    .pv { margin-bottom: 1.4rem; }
+    .project-card .project-category { margin-bottom: 0.55rem; }
+    .project-card h3 { margin-bottom: 1.1rem; }
+    .project-card .tech-stack { margin-top: auto !important; margin-bottom: 1rem !important; }
+    .project-card .view-project-btn { margin-top: 0; }
+
+
+    @media (max-width: 768px) {
+      .project-card { flex-direction: column; align-items: stretch; padding: 1.2rem; gap: 0; }
+      .pv { margin: -1.2rem -1.2rem 1rem; }
+      .project-card .view-project-btn { margin-top: 0.5rem !important; }
+    }
   </style>
 </head>
 
@@ -1199,20 +1319,19 @@
   <!-- HERO SECTION WITH ANIMATED TEXT -->
   <section id="hero" class="section">
     <div class="hero-content reveal">
-      <p class="hero-eyebrow">✦ AI  · Edge Computing · Automation ✦</p>
       <h1 class="hero-title-main">
         I build 
         <span class="text-slider">
           <span class="text-slider-inner" id="hero-slider-inner">
-            <span>AI Solutions</span>
-            <span>Flutter Apps</span>
-            <span>IoT Systems</span>
-            <span>Smart Automations</span>
-            <span>AI Solutions</span> <!-- Duplicate for seamless loop -->
+            <span style="--w:#6ea8f7;--w2:#b5d2ff">AI Solutions</span>
+            <span style="--w:#5fc9e8;--w2:#b0ecfa">IoT Systems</span>
+            <span style="--w:#a393f5;--w2:#d3caff">Flutter Apps</span>
+            <span style="--w:#6fd3b0;--w2:#b5f2dc">Smart Automations</span>
+            <span style="--w:#6ea8f7;--w2:#b5d2ff">AI Solutions</span> <!-- Duplicate for seamless loop -->
           </span>
         </span>
       </h1>
-      <p class="hero-subtitle">From building basic AI chatbots to deploying autonomous AI with full system access. A collection of projects I've built and learned from.</p>
+      <div class="hero-pv-wrap"><div class="pv hero-pv" id="hero-pv" aria-hidden="true"></div></div>
       <div class="hero-btns">
         <a href="#projects" class="btn-primary">Explore Projects</a>
         <!-- Modern Animated Arrow Button -->
@@ -1227,6 +1346,7 @@
           </svg>
         </a>
       </div>
+      <p class="hero-subtitle hero-lede"><span>From building basic AI chatbots to deploying autonomous AI with full system access.</span> <span>A collection of projects I've built and learned from.</span></p>
     </div>
   </section>
 
@@ -1250,6 +1370,7 @@
       <div class="projects-grid" id="projects-container">
         <!-- Featured Projects -->
         <div class="project-card glass-card reveal" data-category="workflow" onclick="openModal('proj5-data')">
+          <div class="pv" data-pv="doc" aria-hidden="true"></div>
           <div class="glass-content" style="height: 100%; display: flex; flex-direction: column;">
             <span class="project-category"><span class="highlight-ai">AI</span> Workflow</span>
             <h3>Intelligent Document Processing</h3>
@@ -1258,6 +1379,7 @@
           </div>
         </div>
         <div class="project-card glass-card reveal" data-category="workflow" onclick="openModal('proj6-data')">
+          <div class="pv" data-pv="sql" aria-hidden="true"></div>
           <div class="glass-content" style="height: 100%; display: flex; flex-direction: column;">
             <span class="project-category"><span class="highlight-ai">AI</span> Workflow</span>
             <h3>SQL Agent</h3>
@@ -1266,6 +1388,7 @@
           </div>
         </div>
         <div class="project-card glass-card reveal" data-category="ai" onclick="openModal('proj2-data')">
+          <div class="pv" data-pv="word" aria-hidden="true"></div>
           <div class="glass-content" style="height: 100%; display: flex; flex-direction: column;">
             <span class="project-category"><span class="highlight-ai">AI</span> Application</span>
             <h3>Daily Word Platform</h3>
@@ -1274,6 +1397,7 @@
           </div>
         </div>
         <div class="project-card glass-card reveal" data-category="exp" onclick="openModal('proj14-data')">
+          <div class="pv" data-pv="winopt" aria-hidden="true"></div>
           <div class="glass-content" style="height: 100%; display: flex; flex-direction: column;">
             <span class="project-category"><span class="highlight-ai">AI</span> Experimental</span>
             <h3>Windows System Optimizer</h3>
@@ -1284,6 +1408,7 @@
 
         <!-- AI Applications -->
         <div class="project-card glass-card reveal" data-category="ai" onclick="openModal('proj1-data')">
+          <div class="pv" data-pv="memory" aria-hidden="true"></div>
           <div class="glass-content" style="height: 100%; display: flex; flex-direction: column;">
             <span class="project-category"><span class="highlight-ai">AI</span> Application</span>
             <h3>Memory Assessment AI Tool</h3>
@@ -1294,6 +1419,7 @@
           </div>
         </div>
         <div class="project-card glass-card reveal" data-category="ai" onclick="openModal('proj3-data')">
+          <div class="pv" data-pv="calorie" aria-hidden="true"></div>
           <div class="glass-content" style="height: 100%; display: flex; flex-direction: column;">
             <span class="project-category"><span class="highlight-ai">AI</span> Application</span>
             <h3>AI Calorie Tracker</h3>
@@ -1302,6 +1428,7 @@
           </div>
         </div>
         <div class="project-card glass-card reveal" data-category="ai" onclick="openModal('proj4-data')">
+          <div class="pv" data-pv="brief" aria-hidden="true"></div>
           <div class="glass-content" style="height: 100%; display: flex; flex-direction: column;">
             <span class="project-category"><span class="highlight-ai">AI</span> Application</span>
             <h3>Daily Morning Audio Brief</h3>
@@ -1311,6 +1438,7 @@
         </div>
         
         <div class="project-card glass-card reveal" data-category="ai" onclick="openModal('openclaw-data')">
+          <div class="pv" data-pv="openclaw" aria-hidden="true"></div>
           <div class="glass-content" style="height: 100%; display: flex; flex-direction: column;">
             <span class="project-category"><span class="highlight-ai">AI</span> Agent</span>
             <h3>OpenClaw Experiment</h3>
@@ -1323,6 +1451,7 @@
 
         <!-- IoT & Edge -->
         <div class="project-card glass-card reveal" data-category="iot" onclick="openSlideModal('esp32')">
+          <div class="pv" data-pv="esp32" aria-hidden="true"></div>
           <div class="glass-content" style="height: 100%; display: flex; flex-direction: column;">
             <span class="project-category">IoT & Edge</span>
             <h3>ESP32 Development with AI</h3>
@@ -1332,6 +1461,7 @@
         </div>
 
         <div class="project-card glass-card reveal" data-category="iot" onclick="openModal('proj-led-data')">
+          <div class="pv" data-pv="led" aria-hidden="true"></div>
           <div class="glass-content" style="height: 100%; display: flex; flex-direction: column;">
             <span class="project-category">IoT & Edge</span>
             <h3>Audio-reactive LED system</h3>
@@ -1341,6 +1471,7 @@
         </div>
 
         <div class="project-card glass-card reveal" data-category="iot" onclick="openModal('proj8-data')">
+          <div class="pv" data-pv="car" aria-hidden="true"></div>
           <div class="glass-content" style="height: 100%; display: flex; flex-direction: column;">
             <span class="project-category">IoT & Edge</span>
             <h3>IoT Car Dashboard</h3>
@@ -1349,6 +1480,7 @@
           </div>
         </div>
         <div class="project-card glass-card reveal" data-category="iot" onclick="openModal('proj9-data')">
+          <div class="pv" data-pv="hifi" aria-hidden="true"></div>
           <div class="glass-content" style="height: 100%; display: flex; flex-direction: column;">
             <span class="project-category">IoT & Edge</span>
             <h3>HiFi Audio Player</h3>
@@ -1358,6 +1490,7 @@
         </div>
 
         <div class="project-card glass-card reveal" data-category="iot" onclick="openModal('tv-data')">
+          <div class="pv" data-pv="tv" aria-hidden="true"></div>
           <div class="glass-content" style="height: 100%; display: flex; flex-direction: column;">
             <span class="project-category">IoT &amp; Edge</span>
             <h3>TV Debloat</h3>
@@ -1367,6 +1500,7 @@
         </div>
 
         <div class="project-card glass-card reveal" data-category="iot" onclick="openModal('eink-data')">
+          <div class="pv" data-pv="eink" aria-hidden="true"></div>
           <div class="glass-content" style="height: 100%; display: flex; flex-direction: column;">
             <span class="project-category">IoT &amp; Edge</span>
             <h3>E-ink Photo Frame</h3>
@@ -1377,6 +1511,7 @@
 
         <!-- Experimental -->
         <div class="project-card glass-card reveal" data-category="exp" onclick="openModal('drum-data')">
+          <div class="pv" data-pv="drum" aria-hidden="true"></div>
           <div class="glass-content" style="height: 100%; display: flex; flex-direction: column;">
             <span class="project-category">Experimental</span>
             <h3>Drum Trainer</h3>
@@ -1385,6 +1520,7 @@
           </div>
         </div>
         <div class="project-card glass-card reveal" data-category="exp" onclick="openModal('proj12-data')">
+          <div class="pv" data-pv="hack" aria-hidden="true"></div>
           <div class="glass-content" style="height: 100%; display: flex; flex-direction: column;">
             <span class="project-category">Experimental</span>
             <h3>Hackintosh Build</h3>
@@ -1394,6 +1530,7 @@
         </div>
 
         <div class="project-card glass-card reveal" data-category="exp" onclick="openModal('proj7-data')">
+          <div class="pv" data-pv="selfcfg" aria-hidden="true"></div>
           <div class="glass-content" style="height: 100%; display: flex; flex-direction: column;">
             <span class="project-category">Experimental</span>
             <h3>self-configuring development system</h3>
@@ -1947,7 +2084,7 @@ SCLK_PIN = 11</pre></div>
       <h2 class="m-title">OpenClaw Experiment</h2>
       <p class="m-desc">An always-on AI agent, run on a Raspberry Pi and on an RTX 3050 PC and controlled over WhatsApp. It sent me a daily update on my mutual fund portfolio, and in a WhatsApp group with friends, who knew it was a bot, it chatted about news on each person's interests.</p>
       <div class="tech-stack" style="margin-top:0; margin-bottom: 1rem;"><span class="tech-pill">OpenClaw</span><span class="tech-pill">WhatsApp</span><span class="tech-pill">Raspberry Pi</span><span class="tech-pill">RTX 3050</span></div>
-      <div class="m-sec"><span class="m-sec-label">Details</span><div class="hw-links"><button onclick="openSlideModal('ch1')">Pi vs RTX</button><button onclick="openSlideModal('ch3')">Hardware and models</button><button onclick="openModal('ch2-modal-data')">Knowing who's texting</button><button onclick="openModal('ch4-p1')">System control</button><button onclick="openModal('ch4-p2')">Mutual fund tracker</button><button onclick="openModal('ch4-p3')">Reddit sports scraper</button></div></div>
+      <div class="m-sec"><span class="m-sec-label">Inside the experiment &middot; select one to read more</span><div class="m-list"><button class="m-row" onclick="openSlideModal('ch1')"><span class="m-row-text"><b>Pi vs RTX</b><span>Two very different machines, and the role each one played.</span></span><span class="m-row-arrow" aria-hidden="true">&rarr;</span></button><button class="m-row" onclick="openSlideModal('ch3')"><span class="m-row-text"><b>Hardware and models</b><span>The local models and hardware behind the agent.</span></span><span class="m-row-arrow" aria-hidden="true">&rarr;</span></button><button class="m-row" onclick="openModal('ch2-modal-data')"><span class="m-row-text"><b>Knowing who's texting</b><span>It recognised who was messaging and replied to suit that person.</span></span><span class="m-row-arrow" aria-hidden="true">&rarr;</span></button><button class="m-row" onclick="openModal('ch4-p1')"><span class="m-row-text"><b>System control</b><span>From a chat message to an action on the operating system.</span></span><span class="m-row-arrow" aria-hidden="true">&rarr;</span></button><button class="m-row" onclick="openModal('ch4-p2')"><span class="m-row-text"><b>Mutual fund tracker</b><span>It watched my funds and reported the day's movements.</span></span><span class="m-row-arrow" aria-hidden="true">&rarr;</span></button><button class="m-row" onclick="openModal('ch4-p3')"><span class="m-row-text"><b>Reddit sports scraper</b><span>A multi-step job that gathers, sums up and formats niche news.</span></span><span class="m-row-arrow" aria-hidden="true">&rarr;</span></button></div></div>
     </div>
 
     <!-- ─── EXPERIMENTAL ─── -->
@@ -2207,6 +2344,7 @@ SCLK_PIN = 11</pre></div>
 
     setInterval(() => {
       slideIndex++;
+      if (window.setHeroScene) window.setHeroScene(slideIndex % totalSlides);
       sliderInner.style.transition = 'transform 1s cubic-bezier(0.4, 0.0, 0.2, 1)';
       sliderInner.style.transform = `translateY(-${slideIndex * 100}%)`;
 
@@ -2699,6 +2837,223 @@ SCLK_PIN = 11</pre></div>
       const el = document.getElementById(s.id);
       if(el) sceneObserver.observe(el);
     });
+    // ─── PROJECT CARD VISUALS ───
+    // One small animated line drawing per project, built here and placed in each card's .pv slot.
+    (function () {
+      let K = 1; // delay scale: the hero plays each drawing faster
+      const st = (t, d, x) => ` style="--t:${t > 0 ? +(t * K).toFixed(2) : t}s${d ? `;--d:${d}s` : ''}${x || ''}"`;
+      const sk = (x, y, w, cls = 'k', t) => `<line class="${cls}" x1="${x}" y1="${y}" x2="${x + w}" y2="${y}"${t == null ? '' : st(t)}/>`;
+      const chk = (x, y, t) => `<path class="a draw" pathLength="1" d="M${x} ${y}l3 3 6-7"${st(t)}/>`;
+      const tx = (x, y, s, cls = '', t) => `<text x="${x}" y="${y}" class="${cls}"${t == null ? '' : st(t)}>${s}</text>`;
+      const rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+      const n1 = v => v.toFixed(1);
+
+      const scenes = {
+        // A Google Doc is cut into chunks that land in a vector database
+        doc: () =>
+          `<path class="l" d="M28 20h50l18 18v88H28z"/><path class="l" d="M78 20v18h18"/>` +
+          rep(7, i => sk(38, 50 + 11 * i, [34, 48, 44, 48, 30, 46, 36][i])) +
+          rep(3, i => sk(38, 61 + 22 * i, [48, 48, 46][i], 'ka on', 0.4 + i)) +
+          `<path class="d march" d="M108 72h92"/>` + tx(122, 62, 'chunk + embed', 'td') +
+          rep(3, i => `<circle class="f flow" cx="108" cy="72" r="2.6"${st(0.9 + i, 0, ';--dx:92px')}/>`) +
+          rep(20, i => `<circle class="fd" cx="${216 + 17 * (i % 5)}" cy="${42 + 17 * (i / 5 | 0)}" r="3"/>`) +
+          rep(20, i => i % 3 ? '' : `<circle class="f on" cx="${216 + 17 * (i % 5)}" cy="${42 + 17 * (i / 5 | 0)}" r="3"${st(1.6 + i * 0.14)}/>`) +
+          tx(28, 142, 'Google Doc', 'td') + tx(216, 124, 'vector DB', 'td'),
+
+        // A plain question becomes SQL, then rows
+        sql: () =>
+          `<rect class="l" x="24" y="16" width="272" height="20" rx="10"/>` + tx(36, 29, 'top 3 customers by revenue this quarter?', '', 0) +
+          `<path class="d march" d="M102 38v8"/><rect class="d" x="24" y="48" width="156" height="86" rx="8"/>` +
+          rep(6, i => tx(34, 65 + 11.5 * i, ['SELECT c.name, SUM(o.total)', 'FROM orders o JOIN customers c', '  ON c.id = o.customer_id', "WHERE o.date &gt;= '2026-10-01'", 'GROUP BY c.name', 'ORDER BY 2 DESC LIMIT 3;'][i], 'ta sm', 0.5 + 0.2 * i)) +
+          `<path class="d march" d="M181 91h8"/><rect class="l" x="190" y="48" width="106" height="86" rx="8"/><path class="d" d="M190 68h106"/>` +
+          tx(200, 62, 'customer', 'td sm') + `<text x="286" y="62" class="td sm" text-anchor="end">revenue</text>` +
+          rep(3, i => `<g class="on"${st(1.9 + 0.25 * i)}>` + tx(200, 86 + 17 * i, ['Northwind', 'Acme Co', 'Globex'][i]) +
+            `<text x="286" y="${86 + 17 * i}" class="ta" text-anchor="end">${['$48.2k', '$37.9k', '$31.4k'][i]}</text></g>`),
+
+        // A word, how to say it, and the audio playing
+        word: () =>
+          tx(24, 60, 'ephemeral', 'serif') + tx(26, 80, '/ɪˈfem.ər.əl/', 'td') + tx(26, 98, 'lasting a very short time', '', 1) +
+          `<path class="a" d="M236 50h10l12-10v36l-12-10h-10z"/>` +
+          `<g class="talk"><g class="arcs"><path class="a pulse" d="M266 48q8 10 0 20"${st(0)}/><path class="a pulse" d="M274 41q14 17 0 34"${st(0.25)}/><path class="a pulse" d="M282 34q20 24 0 48"${st(0.5)}/></g><g class="env">` +
+          rep(34, i => `<rect class="f eq" x="${24 + 8 * i}" y="114" width="3" height="22" rx="1.5" opacity="0.75"${st(-n1((i * 0.37) % 1.3), n1(0.9 + (i % 5) * 0.14))}/>`) + `</g></g>`,
+
+        // Background services are reviewed and switched off; one is kept
+        winopt: () =>
+          `<rect class="d" x="20" y="18" width="130" height="114" rx="8"/>` +
+          tx(30, 42, '&gt; gemini', 'ta') + tx(30, 62, 'reading services', 'td', 0.5) + tx(30, 78, 'flag unused', 'td', 1.4) + tx(30, 94, 'ask before each', 'td', 2.2) + tx(30, 116, 'disabled', 'ta', 5) + chk(78, 113, 5.3) +
+          rep(4, i => {
+            const y = 33 + 28 * i, keep = i === 2;
+            return tx(166, y + 3, ['Xbox Live Auth', 'Fax', 'Windows Defender', 'Print Spooler'][i], keep ? '' : 'td') +
+              `<rect class="a${keep ? '' : ' off'}" x="268" y="${y - 7}" width="28" height="14" rx="7"${keep ? '' : st(2.6 + 0.7 * i)}/>` +
+              `<circle class="f${keep ? '' : ' tog'}" cx="288" cy="${y}" r="4"${keep ? '' : st(2.6 + 0.7 * i)}/>`;
+          }),
+
+        // The same question across sessions; answers are checked and tracked over time
+        memory: () =>
+          `<rect class="l" x="20" y="16" width="150" height="24" rx="12"/>` + tx(32, 31, 'Where did you grow up?') +
+          rep(3, i => tx(22, 65 + 26 * i, 'session ' + (i + 1), 'td') + sk(80, 62 + 26 * i, [54, 54, 36][i], 'k on', 0.4 + 0.9 * i) +
+            (i < 2 ? chk(148, 62 + 26 * i, 0.9 + 0.9 * i) : tx(148, 117, '≠', 'tg on', 2.7))) +
+          `<path class="d" d="M204 30v92h98"/><path class="a draw" pathLength="1" d="M216 62l22-5 22 7 22 34"${st(3.2)}/>` +
+          rep(4, i => `<circle class="${i < 3 ? 'f' : 'fg'} on" cx="${216 + 22 * i}" cy="${[62, 57, 64, 98][i]}" r="3"${st(3.3 + 0.2 * i)}/>`) +
+          tx(206, 22, 'consistency', 'td') + tx(254, 136, 'over time', 'td'),
+
+        // One typed sentence becomes calories and macros
+        calorie: () =>
+          `<rect class="l" x="20" y="14" width="280" height="28" rx="14"/>` + tx(34, 31, 'I had two servings of biryani', '', 0) +
+          `<line class="a pulse" x1="183" y1="22" x2="183" y2="34"${st(0, 0.9)}/><path class="d" d="M154 47l6 6 6-6"/>` +
+          rep(4, i => tx(24, 71 + 20 * i, ['kcal', 'protein', 'carbs', 'fat'][i], 'td') +
+            `<line class="k" stroke-width="5" x1="84" y1="${68 + 20 * i}" x2="296" y2="${68 + 20 * i}"/>` +
+            `<line class="ka grow" stroke-width="5" x1="84" y1="${68 + 20 * i}" x2="${84 + [170, 96, 148, 74][i]}" y2="${68 + 20 * i}"${st(1.2 + 0.35 * i)}/>`),
+
+        // Every morning: headlines in, a spoken brief out of the speaker
+        brief: () =>
+          `<circle class="g" cx="34" cy="34" r="7"/>` +
+          rep(8, i => { const a = i * Math.PI / 4; return `<line class="g pulse" x1="${n1(34 + 11 * Math.cos(a))}" y1="${n1(34 + 11 * Math.sin(a))}" x2="${n1(34 + 15 * Math.cos(a))}" y2="${n1(34 + 15 * Math.sin(a))}"${st(n1(i * 0.2), 2.4)}/>`; }) +
+          tx(58, 37, 'every morning', 'td') +
+          `<rect class="d" x="20" y="60" width="112" height="72" rx="8"/>` + `<circle class="fg pulse" cx="31" cy="74" r="2.5"${st(0, 1)}/>` + tx(38, 77, 'BREAKING', 'tg sm') + `<path class="d" d="M28 83h96"/>` +
+          rep(3, i => tx(28, 97 + 13 * i, ['Markets open higher', 'Rain expected by noon', 'New AI model released'][i], 'sm', 0.3 + 0.5 * i)) +
+          `<path class="d march" d="M138 96h72"/>` + tx(162, 86, 'TTS', 'td') +
+          rep(3, i => `<circle class="f stream" cx="138" cy="96" r="2.6"${st(n1(i * 0.7), 2.1, ';--dx:72px')}/>`) +
+          `<rect class="l" x="218" y="28" width="62" height="104" rx="8"/><circle class="l" cx="249" cy="52" r="7"/>` +
+          `<circle class="a beat" cx="249" cy="96" r="20"/><circle class="f" cx="249" cy="96" r="5"/>` +
+          `<path class="a pulse" d="M288 80q8 16 0 32"${st(0)}/><path class="a pulse" d="M296 72q14 24 0 48"${st(0.3)}/>`,
+
+        // A WhatsApp chat on one side, the always-on Pi answering on the other
+        openclaw: () =>
+          `<g class="on"${st(0)}><rect class="d" x="20" y="16" width="104" height="24" rx="10"/>${sk(31, 28, 70)}</g>` +
+          `<g class="on"${st(1.2)}><rect class="a" x="70" y="48" width="120" height="34" rx="10"/>${sk(82, 60, 92, 'ka')}${sk(82, 71, 60, 'ka')}</g>` +
+          `<g class="on"${st(2.8)}><rect class="d" x="20" y="90" width="86" height="24" rx="10"/>${sk(31, 102, 52)}</g>` +
+          `<g class="on"${st(3.8)}><rect class="a" x="138" y="120" width="52" height="20" rx="10"/>${rep(3, i => `<circle class="f pulse" cx="${154 + 10 * i}" cy="130" r="2.2"${st(n1(i * 0.2), 1)}/>`)}</g>` +
+          `<path class="d march" d="M222 66h-26"/><rect class="l" x="226" y="38" width="76" height="54" rx="6"/><rect class="d" x="252" y="56" width="24" height="22" rx="3"/>` +
+          rep(11, i => `<circle class="fd" cx="${234 + 6 * i}" cy="46" r="1.5"/>`) +
+          `<circle class="f pulse" cx="236" cy="82" r="3"${st(0, 1.2)}/>` + tx(226, 108, 'Raspberry Pi', 'td') + tx(226, 122, 'always on', 'ta'),
+
+        // Code is compiled and uploaded to the board from the command line
+        esp32: () =>
+          `<rect class="d" x="20" y="20" width="140" height="110" rx="8"/>` + tx(30, 44, '&gt; arduino-cli', 'ta') +
+          tx(30, 64, 'compile', 'td', 0.5) + chk(112, 61, 1.3) + tx(30, 82, 'upload', 'td', 2) + chk(112, 79, 3.2) + tx(30, 108, 'running', 'ta', 4.2) +
+          `<path class="d march" d="M160 76h46"/>` + rep(2, i => `<circle class="f stream" cx="160" cy="76" r="2.6"${st(i * 0.9, 1.8, ';--dx:46px')}/>`) +
+          `<rect class="l" x="214" y="24" width="62" height="104" rx="5"/><rect class="a" x="224" y="32" width="42" height="40" rx="3"/>` + tx(232, 55, 'ESP32', 'ta') +
+          rep(9, i => `<line class="d" x1="206" y1="${34 + 10.5 * i}" x2="214" y2="${34 + 10.5 * i}"/><line class="d" x1="276" y1="${34 + 10.5 * i}" x2="284" y2="${34 + 10.5 * i}"/>`) +
+          `<circle class="f pulse" cx="245" cy="94" r="4"${st(0, 0.8)}/><rect class="d" x="236" y="114" width="18" height="9" rx="2"/>`,
+
+        // Sound picked up by a mic drives an LED strip over Wi-Fi
+        led: () => {
+          const cols = ['#5e9cf2', '#5fd4b4', '#db9655', '#a78bfa'];
+          return `<rect class="l" x="26" y="24" width="12" height="22" rx="6"/><path class="l" d="M22 38a10 10 0 0 0 20 0M32 48v8"/>` +
+            rep(30, i => `<rect class="fc eqc" x="${58 + 8 * i}" y="24" width="3" height="32" rx="1.5"${st(-n1((i * 0.41) % 1.2), n1(0.7 + (i % 4) * 0.16))}/>`) +
+            `<path class="d march" d="M160 66v8"/>` + tx(172, 86, 'UDP over Wi-Fi', 'td') + `<path class="d march" d="M160 82v14"/>` +
+            `<rect class="d" x="16" y="106" width="288" height="24" rx="12"/>` +
+            rep(18, i => {
+              const c = cols[(i / 3 | 0) % 4], s = st(-n1((i * 0.29) % 1.1), n1(0.7 + (i % 3) * 0.2));
+              return `<circle class="pulse" cx="${n1(30 + 15.3 * i)}" cy="118" r="8" fill="${c}" fill-opacity="0.18"${s}/><circle class="pulse" cx="${n1(30 + 15.3 * i)}" cy="118" r="4" fill="${c}"${s}/>`;
+            });
+        },
+
+        // Live readings from the car's OBD port
+        car: () =>
+          `<path class="d" d="M32 112A72 72 0 0 1 176 112"/><path class="a" d="M32 112A72 72 0 0 1 104 40"/>` +
+          rep(9, i => { const a = Math.PI + i * Math.PI / 8, c = Math.cos(a), s = Math.sin(a); return `<line class="${i % 2 ? 'd' : 'l'}" x1="${n1(104 + 60 * c)}" y1="${n1(112 + 60 * s)}" x2="${n1(104 + 67 * c)}" y2="${n1(112 + 67 * s)}"/>`; }) +
+          `<g class="sweep"><line class="a" stroke-width="2" x1="104" y1="112" x2="104" y2="58"/><line stroke="none" x1="104" y1="112" x2="104" y2="166"/></g>` +
+          `<circle class="f" cx="104" cy="112" r="5"/>` + tx(93, 136, 'km/h', 'td') + tx(206, 26, 'OBD-II', 'ta') +
+          rep(3, i => tx(206, 52 + 30 * i, ['RPM', 'COOLANT', 'THROTTLE'][i], 'td') + sk(206, 62 + 30 * i, 94) +
+            `<line class="ka wob" x1="206" y1="${62 + 30 * i}" x2="${206 + [86, 60, 78][i]}" y2="${62 + 30 * i}"${st(-i * 0.8, [3.1, 9, 2.3][i])}/>`),
+
+        // A lossless track playing
+        hifi: () => {
+          const bars = cls => rep(44, i => { const h = 6 + Math.abs(Math.sin(i * 0.55) * Math.sin(i * 0.17 + 1)) * 40; return `<rect class="${cls}" x="${n1(24 + 6.2 * i)}" y="${n1(60 - h / 2)}" width="3" height="${n1(h)}" rx="1.5"/>`; });
+          return bars('fc') + `<g class="clip">${bars('f')}</g>` +
+            `<line class="a play" x1="24" y1="30" x2="24" y2="90" style="--dx:272px"/>` +
+            `<rect class="a" x="22" y="108" width="34" height="18" rx="4"/>` + tx(28, 120, 'FLAC', 'ta') + tx(258, 120, 'lossless', 'td') +
+            `<path class="l" d="M132 110v14M147 110l-10 7 10 7z"/><rect class="f" x="155" y="110" width="4" height="14" rx="1"/><rect class="f" x="163" y="110" width="4" height="14" rx="1"/><path class="l" d="M190 110v14M175 110l10 7-10 7z"/>`;
+        },
+
+        // Bloat on the TV is switched off; the apps actually used stay
+        tv: () => {
+          const offs = [0, 2, 3, 5, 6, 8, 10, 11];
+          return `<rect class="l" x="24" y="16" width="172" height="104" rx="6"/><path class="l" d="M84 132h52M110 120v12"/>` +
+            rep(12, i => { const k = offs.indexOf(i); return `<rect class="tile${k < 0 ? '' : ' off'}" x="${37 + 38 * (i % 4)}" y="${28 + 29 * (i / 4 | 0)}" width="32" height="22" rx="4"${k < 0 ? '' : st(0.5 + 0.4 * k)}/>`; }) +
+            tx(212, 44, '38', 'num') + tx(212, 58, 'packages off', 'td') + tx(212, 92, 'free RAM', 'td') +
+            sk(212, 102, 88) + sk(212, 102, 21) + `<line class="ka grow" x1="212" y1="102" x2="238" y2="102"${st(3.8)}/>` + tx(212, 120, '700 → 900 MB', 'ta');
+        },
+
+        // One pin number fixed, and the picture appears on the frame
+        eink: () =>
+          `<rect class="d" x="18" y="22" width="128" height="106" rx="8"/>` + tx(28, 44, 'RST_PIN  = 17', 'td') + tx(28, 60, 'DC_PIN   = 25', 'td') +
+          `<rect class="hl pulse" x="23" y="66" width="118" height="16" rx="3"${st(0, 2.4)}/>` + tx(28, 77, 'PWR_PIN  = 27') + tx(28, 94, 'BUSY_PIN = 24', 'td') + tx(28, 116, '# generic driver: 18', 'td') +
+          `<path class="d march" d="M148 75h40"/><rect class="l" x="192" y="18" width="110" height="114" rx="4"/><rect class="d" x="202" y="28" width="90" height="94"/>` +
+          `<circle class="g on" cx="270" cy="52" r="8"${st(1.4)}/><path class="a on" d="M204 120l28-40 18 22 14-16 26 34z"${st(2)}/><path class="d on" d="M210 66h26M214 74h16"${st(2.6)}/>` +
+          `<rect class="fd flow" x="202" y="28" width="90" height="10"${st(0.6, 0, ';--dy:84px')}/>`,
+
+        // A click track, with each stroke landing on or off the beat
+        drum: () =>
+          tx(28, 30, '39 rudiments', 'td') + tx(186, 30, '90% on time → +5 BPM', 'ta') +
+          `<line class="d" x1="28" y1="80" x2="292" y2="80"/>` +
+          rep(9, i => `<line class="${i % 4 ? 'd' : 'l'}" x1="${28 + 33 * i}" y1="${i % 4 ? 72 : 66}" x2="${28 + 33 * i}" y2="${i % 4 ? 88 : 94}"/>`) +
+          rep(7, i => `<circle class="${i === 4 ? 'fg' : 'f'} on" cx="${61 + 33 * i + [0, 1, -1, 0, 9, 0, 1][i]}" cy="80" r="5"${st(i + 1 + (i === 4 ? 0.27 : 0))}/>`) +
+          `<line class="a play" x1="28" y1="54" x2="28" y2="106" style="--dx:264px;--d:8s"/>` +
+          `<rect class="l" x="28" y="116" width="8" height="14" rx="4"/><path class="l" d="M25 125a7 7 0 0 0 14 0M32 132v5"/>` + tx(50, 128, 'listening', 'td') + `<circle class="f pulse" cx="104" cy="125" r="2.5"${st(0, 1)}/>`,
+
+        // The boot picker, then macOS loading on a Dell
+        hack: () =>
+          `<rect class="l" x="22" y="16" width="150" height="96" rx="6"/><path class="l" d="M76 126h42M97 112v14"/>` +
+          `<rect class="d" x="60" y="36" width="28" height="24" rx="4"/><rect class="a pulse" x="106" y="36" width="28" height="24" rx="4"${st(0, 2)}/><circle class="f" cx="120" cy="48" r="3"/>` +
+          sk(57, 78, 80) + sk(57, 78, 80, 'ka grow', 1.5) + tx(62, 98, 'macOS Catalina', 'td') +
+          tx(192, 44, 'bootloader') + chk(288, 41, 0.6) + tx(192, 70, 'Intel HD 630') + chk(288, 67, 2.2) + tx(192, 96, 'GTX 1050 Ti') + tx(192, 110, 'bypassed', 'tg', 3.4),
+
+        // One instruction, and the Pi sets the project up by itself
+        selfcfg: () =>
+          `<rect class="l" x="20" y="12" width="280" height="126" rx="8"/><path class="d" d="M20 32h280"/>` + rep(3, i => `<circle class="fd" cx="${33 + 11 * i}" cy="22" r="3"/>`) + tx(208, 25, 'pi@raspberrypi', 'td') +
+          tx(32, 50, '&gt; gemini', 'ta') + tx(32, 66, '"get this project running"', '', 0.4) +
+          rep(3, i => tx(32, 84 + 15 * i, ['installing libraries', 'configuring dependencies', 'adjusting code'][i], 'td', 1.4 + 1.2 * i) + chk(170, 81 + 15 * i, 2.1 + 1.2 * i)) +
+          tx(32, 130, 'app running', 'ta', 5.2) + `<circle class="f pulse" cx="96" cy="127" r="2.5"${st(0, 1)}/>`
+      };
+
+      // Hero: the drawing follows the rotating word (AI Solutions, IoT Systems, Flutter Apps, Smart Automations)
+      const heroPv = document.getElementById('hero-pv');
+      const heroScenes = [['sql', '#6ea8f7'], ['car', '#5fc9e8'], ['calorie', '#a393f5'], ['esp32', '#6fd3b0']];
+      let heroNow = -1;
+      const drawHero = i => {
+        K = 0.4;
+        heroPv.style.setProperty('--c', heroScenes[i][1]);
+        heroPv.innerHTML = `<svg viewBox="0 0 320 150" role="presentation" focusable="false">${scenes[heroScenes[i][0]]()}</svg>`;
+        K = 1;
+      };
+      window.setHeroScene = i => {
+        if (!heroPv || i === heroNow) return;
+        const first = heroNow < 0;
+        heroNow = i;
+        if (first) return drawHero(i);
+        heroPv.classList.add('is-swapping');
+        setTimeout(() => { drawHero(i); heroPv.classList.remove('is-swapping'); }, 350);
+      };
+      window.setHeroScene(0);
+
+      document.querySelectorAll('.pv[data-pv]').forEach(el => {
+        const scene = scenes[el.dataset.pv];
+        if (scene) el.innerHTML = `<svg viewBox="0 0 320 150" role="presentation" focusable="false">${scene()}</svg>`;
+      });
+
+      // Daily Word: the audio plays at full pace, slows down, stops, then starts again
+      const talk = document.querySelector('.pv[data-pv="word"] .talk');
+      if (talk && talk.getAnimations && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const phases = [[1, 3200], [0.4, 2600], [0, 2400]];
+        let rate = 1, target = 1, phase = 0;
+        const next = () => {
+          target = phases[phase][0];
+          talk.classList.toggle('quiet', target === 0);
+          setTimeout(next, phases[phase][1]);
+          phase = (phase + 1) % phases.length;
+        };
+        next();
+        setInterval(() => {
+          if (rate === target) return;
+          rate += (target - rate) * 0.2;
+          if (Math.abs(rate - target) < 0.02) rate = target;
+          talk.getAnimations({ subtree: true }).forEach(a => { a.playbackRate = rate; });
+        }, 100);
+      }
+    })();
   </script>
 </body>
 </html>
