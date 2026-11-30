@@ -1792,6 +1792,39 @@
       .st-orb, .st-dots-in, .st-drift, .st-road, .st-ticks, .st-stage.is-seen .st-vis, .st-hero-art { animation: none !important; }
       .st-hero-art, .st-hero-side li, .st-hero-side > span { opacity: 1; transform: none; }
     }
+    /* ─── Phones: calmer, less crowded layout (checked on a 432px-wide moto g54) ─── */
+    @media (max-width: 640px) {
+      /* filters: one row that scrolls sideways, and not pinned while the cards scroll */
+      .filter-nav { position: static; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; max-width: 100%; gap: 0.5rem; padding: 0.5rem; border-radius: 999px; margin-bottom: 1.8rem; }
+      .filter-nav::-webkit-scrollbar { display: none; }
+      .filter-btn { flex-shrink: 0; white-space: nowrap; padding: 0.5rem 0.9rem; font-size: 0.78rem; }
+      /* less empty space around How I work with AI and Let's Connect */
+      #openclaw { padding-bottom: 2rem !important; }
+      .hw-beat:last-child { padding-bottom: 1rem; }
+      #connect { padding: 3rem 1.5rem 3rem !important; }
+      #connect .section-inner { padding-top: 0; padding-bottom: 0; }
+      /* menu: solid panel, one line per link */
+      .nav-links { width: auto; min-width: 230px; background: #0a1120; }
+      .nav-links a { white-space: nowrap; }
+      /* idea-to-build strip: names only, no tiny captions */
+      .vz-pipe li span { display: none; }
+      /* TDD ring: labels hug the circle */
+      .vz-red { top: 2px; }
+      .vz-green { right: -8px; }
+      .vz-ref { left: -8px; }
+      /* a bigger tap area for the link to the rest of the projects */
+      .pj-more { padding: 0.8rem 1rem; }
+      /* project pages: solid top bar, title first, no scroll cue, room between a heading and its first step card */
+      .st-top { background: #030610; }
+      .st-hero { padding-top: 5.5rem; }
+      .st-hero-in { grid-row: 1 !important; }
+      .st-hero-art { grid-row: 2; }
+      .st-hero-art.custom.l { grid-row: 2; }
+      .st-hero-art.custom.r { grid-row: 3; }
+      .st-hero-side { grid-row: 4 !important; }
+      .st-cue { display: none; }
+      .st-step:first-child { padding-top: 2.5rem; }
+    }
   </style>
 
 </head>
@@ -2079,7 +2112,6 @@
         <span class="hw-rail-title">The workflow</span>
         <a href="#hw-spec">Two approaches</a>
         <a href="#hw-skills">Specialist skills</a>
-        <a href="#hw-agents">Parallel agents</a>
       </div>
 
       <div class="hw-story">
@@ -2091,7 +2123,7 @@
 
           <div class="hw-part reveal">
             <div class="hw-part-text">
-              <span class="hw-part-tag">Approach 01 &middot; Spec-driven development (SDD)</span>
+              <span class="hw-part-tag">Approach 01 &middot; Spec-driven development&nbsp;(SDD)</span>
               <h4 class="hw-part-title"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">Matt Pocock's skills</a>: Claude grills me into a spec.</h4>
               <ul class="hw-points">
                 <li>Claude interviews me one question at a time, including on things I haven't thought about yet, until it understands what needs to be built.</li>
@@ -2113,7 +2145,7 @@
 
           <div class="hw-part reveal">
             <div class="hw-part-text">
-              <span class="hw-part-tag">Approach 02 &middot; Test-driven development (TDD)</span>
+              <span class="hw-part-tag">Approach 02 &middot; Test-driven development&nbsp;(TDD)</span>
               <h4 class="hw-part-title"><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener">Jesse Vincent's Superpowers</a>: the agent plans, tests and reviews on its own.</h4>
               <p>For complex, multi-step features I can hand off. After a short brainstorm with me, the agent plans the work, isolates it on its own branch, writes a failing test before each change, and reviews its own code while I step away.</p>
             </div>
@@ -2162,19 +2194,6 @@
               </div>
             </div>
           </div>
-        </article>
-
-        <article id="hw-agents" class="hw-beat reveal">
-          <span class="hw-when">While it builds</span>
-          <h3>Parallel agents where it's safe, one at a time where it matters.</h3>
-          <p>Experimenting with multi-agent builds taught me when to split the work and when not to.</p>
-          <div class="hw-card">
-            <div class="hw-split">
-              <div><h4>In parallel</h4><p>Units that don't share files and don't need each other's output. Each goes to its own agent in its own git worktree, and they merge back in waves.</p></div>
-              <div><h4>One after another</h4><p>The core of the app, and anything risky. Each module is built and reviewed before the next one builds on it.</p></div>
-            </div>
-          </div>
-          <p class="hw-more hw-note">When an agent finishes or needs me, a small hook changes the lights all over the house and the living-room TV sends a ping, so I'm not stuck at my computer.</p>
         </article>
       </div>
     </div>
