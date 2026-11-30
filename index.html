@@ -751,6 +751,7 @@
     .hw-points li { position: relative; padding-left: 1.4rem; color: var(--text-dim); font-weight: 300; font-size: 1.05rem; line-height: 1.7; }
     .hw-points li::before { content: ''; position: absolute; left: 0; top: 0.75em; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
     .hw-part-solo { border-top: none; margin-top: 0; padding-top: 1.5rem; }
+    .hw-short { display: none; }
     .hw-part-tag { display: block; font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 0.6rem; }
     .hw-part-title { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 1.75rem; line-height: 1.25; color: var(--cream); margin-bottom: 1rem; }
     .vz { position: sticky; top: 8rem; padding: 1.25rem 1.3rem 1.4rem; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; background: rgba(255,255,255,0.025); }
@@ -1794,6 +1795,15 @@
     }
     /* ─── Phones: calmer, less crowded layout (checked on a 432px-wide moto g54) ─── */
     @media (max-width: 640px) {
+      /* the hero's two-line intro is too much on a phone */
+      /* How I work with AI: one sentence per part, the diagrams and headlines stay */
+      #openclaw .hw-long, #openclaw .hw-points, #openclaw .hw-note { display: none; }
+      #openclaw .hw-short { display: block; }
+      #openclaw .hw-part { padding-top: 1.6rem; margin-top: 1.6rem; gap: 1.1rem; }
+      #openclaw .hw-beat { padding-bottom: 2.5rem; }
+      #openclaw .hw-beat h3 { margin-bottom: 0.4rem; }
+      #openclaw .oc-intro { margin-bottom: 2.5rem; }
+      .hero-lede { display: none; }
       /* filters: one row that scrolls sideways, and not pinned while the cards scroll */
       .filter-nav { position: static; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; max-width: 100%; gap: 0.5rem; padding: 0.5rem; border-radius: 999px; margin-bottom: 1.8rem; }
       .filter-nav::-webkit-scrollbar { display: none; }
@@ -2134,13 +2144,14 @@
         <article id="hw-spec" class="hw-beat hw-wide">
           <div class="reveal">
             <h3>Two ways to start.</h3>
-            <p>I start with one of two skill sets, Matt Pocock's skills or Jesse Vincent's Superpowers, and add specialist skills on top.</p>
+            <p class="hw-long">I start with one of two skill sets, Matt Pocock's skills or Jesse Vincent's Superpowers, and add specialist skills on top.</p>
           </div>
 
           <div class="hw-part reveal">
             <div class="hw-part-text">
               <span class="hw-part-tag">Approach 01 &middot; Spec-driven development&nbsp;(SDD)</span>
               <h4 class="hw-part-title"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">Matt Pocock's skills</a>: Claude grills me into a spec.</h4>
+              <p class="hw-short">Claude interviews me until there are no gaps, and every step after works from the written spec.</p>
               <ul class="hw-points">
                 <li>Claude interviews me one question at a time, including on things I haven't thought about yet, until it understands what needs to be built.</li>
                 <li>My answers become a clear spec, and every step after that works from the spec instead of a guess.</li>
@@ -2163,7 +2174,8 @@
             <div class="hw-part-text">
               <span class="hw-part-tag">Approach 02 &middot; Test-driven development&nbsp;(TDD)</span>
               <h4 class="hw-part-title"><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener">Jesse Vincent's Superpowers</a>: the agent plans, tests and reviews on its own.</h4>
-              <p>For complex, multi-step features I can hand off. After a short brainstorm with me, the agent plans the work, isolates it on its own branch, writes a failing test before each change, and reviews its own code while I step away.</p>
+              <p class="hw-long">For complex, multi-step features I can hand off. After a short brainstorm with me, the agent plans the work, isolates it on its own branch, writes a failing test before each change, and reviews its own code while I step away.</p>
+              <p class="hw-short">For features I can hand off: after a short brainstorm, the agent writes a failing test before each change and reviews its own code.</p>
             </div>
             <div class="vz vz-sp" aria-label="Superpowers: brainstorming, writing-plans, then a test-driven loop of red, green, refactor" role="img">
               <span class="vz-label">Hand off, test first</span>
@@ -2190,8 +2202,9 @@
           </div>
           <div class="hw-part hw-part-solo reveal">
             <div class="hw-part-text">
-              <p><a href="https://github.com/cloudflare/security-audit-skill" target="_blank" rel="noopener">Cloudflare's security-audit skill</a> audits the code for vulnerabilities and checks each finding again before reporting it, so I'm not chasing false alarms.</p>
-              <p>For web work, the Chrome team's <a href="https://github.com/GoogleChrome/modern-web-guidance-src" target="_blank" rel="noopener">Modern Web Guidance</a> gives the agent current web-platform practices and browser-support data, so it uses today's built-in features instead of old workarounds.</p>
+              <p class="hw-short"><a href="https://github.com/cloudflare/security-audit-skill" target="_blank" rel="noopener">Cloudflare's security-audit</a> checks the code for vulnerabilities; the Chrome team's <a href="https://github.com/GoogleChrome/modern-web-guidance-src" target="_blank" rel="noopener">Modern Web Guidance</a> keeps web code current.</p>
+              <p class="hw-long"><a href="https://github.com/cloudflare/security-audit-skill" target="_blank" rel="noopener">Cloudflare's security-audit skill</a> audits the code for vulnerabilities and checks each finding again before reporting it, so I'm not chasing false alarms.</p>
+              <p class="hw-long">For web work, the Chrome team's <a href="https://github.com/GoogleChrome/modern-web-guidance-src" target="_blank" rel="noopener">Modern Web Guidance</a> gives the agent current web-platform practices and browser-support data, so it uses today's built-in features instead of old workarounds.</p>
               <p class="hw-note">I've also experimented with building my own skills.</p>
             </div>
             <div class="vz vz-sup" aria-label="Specialist skills: Cloudflare security-audit scanning code, and Chrome Modern Web Guidance checking web features" role="img">
