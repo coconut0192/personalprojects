@@ -595,7 +595,7 @@
       gap: 2rem;
     }
 
-    /* ─── Project grid: the first rows only (4 on desktop, 5 cards on phones), then a quiet link to the rest ─── */
+    /* ─── Project grid: the first rows only (3 on desktop, 5 cards on phones), then a quiet link to the rest ─── */
     #projects-container .project-card.pj-cut { display: none !important; }
     .pj-more-wrap { text-align: center; margin-top: 2.6rem; }
     .pj-more-wrap[hidden] { display: none; }
@@ -1348,6 +1348,11 @@
     .pv .sgrow { transform-origin: left center; animation: pv-sgrow var(--d, 12s) var(--t, 0s) both infinite; }
     @keyframes pv-slot { 0% { opacity: 0; } 2%, 31% { opacity: 1; } 33%, 100% { opacity: 0; } }
     @keyframes pv-sgrow { 0%, 4% { transform: scaleX(0); } 12%, 100% { transform: scaleX(1); } }
+    /* typed text: each piece appears at its --t and stays for a third of the loop (one meal's turn), then hides until it types again */
+    .pv .ty { animation: pv-ty var(--d, 15s) var(--t, 0s) both infinite; }
+    .pv .tyg { animation: pv-tyg var(--d, 15s) var(--t, 0s) both infinite; }
+    @keyframes pv-ty { 0%, 34% { fill-opacity: 1; } 34.01%, 100% { fill-opacity: 0; } }
+    @keyframes pv-tyg { 0% { opacity: 0; } 2%, 34% { opacity: 1; } 34.01%, 100% { opacity: 0; } }
 
     @keyframes pv-on { 0% { opacity: 0; } 6%, 82% { opacity: 1; } 92%, 100% { opacity: 0; } }
     @keyframes pv-off { 0% { opacity: 1; } 6%, 82% { opacity: 0.16; } 92%, 100% { opacity: 1; } }
@@ -2312,7 +2317,7 @@
           </div>
           <div>
             <p style="margin:0 0 4px;font-size:1rem;font-weight:500;color:var(--cream);">No structured inputs required</p>
-            <p style="margin:0;font-size:0.95rem;color:var(--text-dim);line-height:1.6;font-weight:300;">Type "I had two servings of Paradise Biryani. "—the LLM handles , extracting calories, protein, carbs, and fat.</p>
+            <p style="margin:0;font-size:0.95rem;color:var(--text-dim);line-height:1.6;font-weight:300;">Type "I had two servings of Paradise Biryani." and the LLM handles the rest, extracting calories, protein, carbs, and fat.</p>
           </div>
         </div>
         <div style="display:flex;gap:16px;align-items:flex-start;">
@@ -2874,9 +2879,6 @@ SCLK_PIN = 11</pre></div>
   </div>
 
 
-  <footer>
-    <a href="#" class="footer-logo">Ryan <span>Julius</span></a>
-  </footer>
 
   <script>
     // ─── HERO ANIMATED TEXT ───
@@ -2958,14 +2960,14 @@ SCLK_PIN = 11</pre></div>
     });
 
 
-    // ─── Project grid cap: 4 rows on desktop, 5 cards on phones; a filter or the link shows everything ───
+    // ─── Project grid cap: 3 rows on desktop, 5 cards on phones; a filter or the link shows everything ───
     let pjFilter = 'all', pjOpen = false;
     function pjCap() {
       const grid = document.getElementById('projects-container'), wrap = document.getElementById('pj-more-wrap');
       if (!grid || !wrap) return;
       const cards = [...grid.querySelectorAll('.project-card')];
       const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length;
-      const cap = pjOpen || pjFilter !== 'all' ? Infinity : (cols > 1 ? cols * 4 : 5);
+      const cap = pjOpen || pjFilter !== 'all' ? Infinity : (cols > 1 ? cols * 3 : 5);
       cards.forEach((c, i) => c.classList.toggle('pj-cut', i >= cap));
       wrap.hidden = !cards.some(c => c.classList.contains('pj-cut'));
     }
@@ -3421,6 +3423,7 @@ SCLK_PIN = 11</pre></div>
     // One small animated line drawing per project, built here and placed in each card's .pv slot.
     (function () {
       let K = 1; // delay scale: the hero plays each drawing faster
+      let heroMeal = -1; // the hero shows one meal, held, instead of the three-meal loop that outlasts its 3.5s turn
       const st = (t, d, x) => ` style="--t:${t > 0 ? +(t * K).toFixed(2) : t}s${d ? `;--d:${d}s` : ''}${x || ''}"`;
       const sk = (x, y, w, cls = 'k', t) => `<line class="${cls}" x1="${x}" y1="${y}" x2="${x + w}" y2="${y}"${t == null ? '' : st(t)}/>`;
       const chk = (x, y, t) => `<path class="a draw" pathLength="1" d="M${x} ${y}l3 3 6-7"${st(t)}/>`;
@@ -3485,19 +3488,25 @@ SCLK_PIN = 11</pre></div>
           rep(4, i => `<circle class="${i < 3 ? 'f' : 'fg'} on" cx="${216 + 22 * i}" cy="${[62, 57, 64, 98][i]}" r="3"${st(3.3 + 0.2 * i)}/>`) +
           tx(206, 22, 'consistency', 'td') + tx(254, 136, 'over time', 'td'),
 
-        // Three typed meals in turn, each parsed into portions, total kcal and a macro split in grams
-        calorie: () => [
-          ['3 eggs and a cup of milk', [['egg', '3 large', '150 g', 210], ['milk', '1 cup', '240 ml', 150]], [27, 13, 22]],
-          ['a bowl of dal and 2 rotis', [['dal', '1 bowl', '200 g', 230], ['roti', '2 pieces', '80 g', 240]], [19, 74, 11]],
-          ['two servings of chicken biryani', [['chicken biryani', '2 servings', '500 g', 780]], [36, 96, 28]],
-        ].map(([say, items, [p, c, f]], k) => {
-          const kcal = items.reduce((t, it) => t + it[3], 0), sum = p * 4 + c * 4 + f * 9;
-          const w = [p * 4, c * 4, f * 9].map(v => v / sum * 186);
-          const segX = [110, 110 + w[0], 110 + w[0] + w[1]];
-          const dv = n1(12 * K), dy = items.length > 1 ? 84 : 69;
-          return `<g class="slot${k ? ' slot-x' : ''}"${st(4 * k, dv)}>` +
-            `<rect class="l" x="20" y="12" width="280" height="26" rx="13"/>` + tx(34, 28, say) +
-            `<line class="a pulse" x1="${n1(36 + say.length * 5)}" y1="19" x2="${n1(36 + say.length * 5)}" y2="31" style="--d:0.9s"/>` +
+        // Three meals in turn, each typed in a character at a time, then parsed into portions, total kcal and a macro split in grams.
+        // In the hero (heroMeal >= 0) one meal types in and holds for the hero's turn.
+        calorie: () => { const meals = [
+          ['I had two servings of Paradise Biryani', [['chicken biryani', '2 servings', '500 g', 780]], [36, 96, 28]],
+          ['I had 3 eggs and a cup of milk', [['egg', '3 large', '150 g', 210], ['milk', '1 cup', '240 ml', 150]], [27, 13, 22]],
+          ['I had a bowl of dal and 2 rotis', [['dal', '1 bowl', '200 g', 230], ['roti', '2 pieces', '80 g', 240]], [19, 74, 11]],
+        ]; const solo = heroMeal >= 0;
+        const CW = 5, T0 = 0.3, PER = solo ? 0.035 / K : 0.05; // character width (9px monospace), typing start, seconds per character (the hero types at its own pace, not 0.4x)
+        return (solo ? [meals[heroMeal % meals.length]] : meals).map(([say, items, [p, c, f]], k) => {
+          const kcal = items.reduce((t, it) => t + it[3], 0);
+          const dv = n1(15 * K), tv = solo ? 11 : dv; // tv: in the hero, typed pieces stay up past its 3.5 s turn (34% of 11 s)
+          const s0 = 5 * k, done = s0 + T0 + PER * say.length + 0.2, dy = items.length > 1 ? 84 : 69;
+          const name = `pvcal${solo ? 'h' : ''}${k}`, endX = CW * say.length;
+          const caret = `<style>@keyframes ${name}{0%{transform:translateX(0);animation-timing-function:steps(${say.length},end)}${n1(PER * say.length * K / tv * 100)}%,34%{transform:translateX(${endX}px)}34.01%,100%{transform:translateX(0)}}</style>` +
+            `<g style="animation:${name} ${tv}s ${n1((s0 + T0) * K)}s both infinite linear"><line class="a pulse" x1="34" y1="19" x2="34" y2="31" style="--d:0.9s"/></g>`;
+          return (solo ? '<g>' : `<g class="slot${k ? ' slot-x' : ''}"${st(s0, dv)}>`) +
+            `<rect class="l" x="20" y="12" width="280" height="26" rx="13"/>` +
+            `<text y="28">` + [...say].map((ch, i) => ch === ' ' ? '' : `<tspan class="ty" x="${34 + CW * i}"${st(s0 + T0 + PER * i, tv)}>${ch}</tspan>`).join('') + `</text>` + caret +
+            `<g class="tyg"${st(done, tv)}>` +
             items.map(([n, q, g, kc], i) => tx(24, 58 + 15 * i, n) + tx(128, 58 + 15 * i, q, 'ta') + tx(196, 58 + 15 * i, g, 'td') +
               `<text x="296" y="${58 + 15 * i}" text-anchor="end">${kc} kcal</text>`).join('') +
             `<path class="d" d="M20 ${dy}h280"/>` +
@@ -3505,11 +3514,11 @@ SCLK_PIN = 11</pre></div>
             [['protein', p, 'f'], ['carbs', c, 'fg'], ['fat', f, 'fc']].map(([l, g, cls], i) => {
               const by = dy + 12 + 15 * i;
               return tx(110, by + 6, l, 'td sm') + `<rect class="fd" x="148" y="${by}" width="110" height="5" rx="2.5"/>` +
-                `<rect class="${cls} sgrow" x="148" y="${by}" width="${n1(g / 100 * 110)}" height="5" rx="2.5"${st(4 * k + 0.25 * i, dv)}/>` +
+                `<rect class="${cls} sgrow" x="148" y="${by}" width="${n1(g / 100 * 110)}" height="5" rx="2.5"${st(done + 0.2 + 0.25 * i, dv)}/>` +
                 `<text x="296" y="${by + 6}" text-anchor="end" class="sm">${g} g</text>`;
             }).join('') +
-            `</g>`;
-        }).join(''),
+            `</g></g>`;
+        }).join(''); },
 
         // Every morning: headlines in, a spoken brief out of the speaker
         brief: () =>
@@ -3660,8 +3669,8 @@ SCLK_PIN = 11</pre></div>
             tx(224, Y + 38, 'Qwen 3.5 9B', '') + tx(224, Y + 49, 'RTX 3050', 'td sm') +
             `</g>`;
         },
-// Claude Code runs the bench: a line for each step on the left; the scope on the right (drawn after the Hantek, minimal)
-        // shows the phone's small wave, then the PC's bigger one on the same scale. Both traces keep scrolling like a running scope.
+// The bench: my PC (left, its screen logging each step) is wired over USB to the scope (middle, drawn after the Hantek, minimal),
+        // and the DAC (right) is cabled into the scope's CH1. The scope shows the phone's small wave, then the PC's bigger one on the same scale. Both traces keep scrolling like a running scope.
         // One 8 s loop; lay() keeps late pieces from wrapping into the next loop.
         scope: () => {
           const L = 8;
@@ -3685,18 +3694,24 @@ SCLK_PIN = 11</pre></div>
           const wave = (t, a, cls, w) => lay(t, `<path class="${cls} draw" pathLength="1" stroke-width="${w}" d="${sine(a)}"${st(t, L, run)}/>`);
           return `<g style="--c:#cfe06b">` +
             `<style>.pvsc *{vector-effect:non-scaling-stroke}@keyframes scope-run{to{transform:translateX(-48px)}}</style>` +
-            `<path class="a" d="M20 18c.6 5 2.4 7 7.4 7.6-5 .6-6.8 2.6-7.4 7.6-.6-5-2.4-7-7.4-7.6 5-.6 6.8-2.6 7.4-7.6z"/>` + tx(34, 29, 'Claude Code') +
+            // PC: monitor and stand, with the log on its screen
+            `<rect class="l" x="10" y="40" width="88" height="52" rx="4"/><path class="l" d="M54 92v8M42 100h24"/>` +
             `<g class="on"${st(0, L)}>` +
-              at(0.3, `<circle class="f" cx="16" cy="54" r="2"/>` + tx(24, 57, 'found the scope', 'sm')) +
-              at(0.9, `<circle class="f" cx="16" cy="72" r="2"/>` + tx(24, 75, '1 kHz on phone', 'sm')) +
-              at(2.9, `<circle class="f" cx="16" cy="90" r="2"/>` + tx(24, 93, '1 kHz on PC', 'sm')) +
-            `</g>` +
-            `<g class="pvsc" transform="translate(146 30) scale(0.49)" style="transform-box:view-box;transform-origin:0 0">` + body +
+              at(0.3, `<circle class="f" cx="19" cy="54" r="1.6"/>` + tx(24, 56.5, 'found the scope', 'sm')) +
+              at(0.9, `<circle class="f" cx="19" cy="67" r="1.6"/>` + tx(24, 69.5, '1 kHz on phone', 'sm')) +
+              at(2.9, `<circle class="f" cx="19" cy="80" r="1.6"/>` + tx(24, 82.5, '1 kHz on PC', 'sm')) +
+            `</g>` + tx(10, 118, 'my PC', 'td sm') +
+            // USB from the PC into the scope
+            `<path class="d march" d="M98 66h12"/>` + tx(99, 60, 'USB', 'td sm') +
+            `<g class="pvsc" transform="translate(112 34) scale(0.4)" style="transform-box:view-box;transform-origin:0 0">` + body +
               `<svg x="14" y="14" width="192" height="126" viewBox="14 14 192 126" overflow="hidden">` +
                 `<g class="on"${st(0, L)}>` + wave(1.4, 17.5, 'l', 1.4) + wave(3.4, 50, 'a', 1.8) + `</g>` +
               `</svg>` +
-            `</g>` +
-            `<g class="on"${st(0, L)}>` + at(2.2, tx(152, 136, '0.14 V phone', 'td sm')) + at(4.2, tx(226, 136, '0.40 V PC', 'ta sm')) + `</g>` +
+            `</g>` + tx(112, 118, 'scope', 'td sm') +
+            // DAC, cabled into CH1 (the scope's jack at 290,148 lands at 228,93)
+            `<path class="a" d="M228 93C232 112 252 112 264 98"/>` +
+            `<rect class="l" x="264" y="84" width="46" height="26" rx="6"/>` + tx(274, 100, 'DAC') + `<circle class="f pulse" cx="303" cy="91" r="1.6"/>` +
+            `<g class="on"${st(0, L)}>` + at(2.2, tx(160, 118, '0.14 V phone', 'td sm')) + at(4.2, tx(160, 130, '0.40 V PC', 'ta sm')) + `</g>` +
             `</g>`;
         }
       };
@@ -3704,12 +3719,13 @@ SCLK_PIN = 11</pre></div>
       // Hero: the drawing follows the rotating word (AI Solutions, IoT Systems, Flutter Apps, Smart Automations)
       const heroPv = document.getElementById('hero-pv');
       const heroScenes = [['sql', '#6ea8f7'], ['car', '#5fc9e8'], ['calorie', '#a393f5'], ['esp32', '#6fd3b0']];
-      let heroNow = -1;
+      let heroNow = -1, heroFood = 0;
       const drawHero = i => {
         K = 0.4;
+        heroMeal = heroScenes[i][0] === 'calorie' ? heroFood++ : -1;
         heroPv.style.setProperty('--c', heroScenes[i][1]);
         heroPv.innerHTML = `<svg viewBox="0 0 320 150" role="presentation" focusable="false">${scenes[heroScenes[i][0]]()}</svg>`;
-        K = 1;
+        K = 1; heroMeal = -1;
       };
       window.setHeroScene = i => {
         if (!heroPv || i === heroNow) return;
@@ -4214,8 +4230,8 @@ SCLK_PIN = 11</pre></div>
       };
       const scope_css = `<style>@keyframes scope-run{to{transform:translateX(-48px)}}@media (prefers-reduced-motion:reduce){[style*="scope-run"]{animation:none!important}}</style>`;
       const scope_body = (x, y) => scope_hw(x, y);
-      // Claude Code, drawn as a free-standing terminal prompt
-      const scope_claude = (x, y) => `<path class="ac" d="M${x + 18} ${y}c1 9 4 12 13 13-9 1-12 4-13 13-1-9-4-12-13-13 9-1 12-4 13-13z"/>` + T(x + 42, y + 18, 'Claude Code', '', 'font-size="17"') + T(x + 42, y + 38, 'on my PC', 't-d', 'font-size="13"');
+      // Claude Code, drawn as a terminal-prompt tile (a rounded box with >_) and its label
+      const scope_claude = (x, y) => `<rect class="ln" x="${x}" y="${y - 3}" width="34" height="30" rx="7"/><path class="ac" d="M${x + 9} ${y + 6}l6 6-6 6M${x + 19} ${y + 19}h7"/>` + T(x + 46, y + 18, 'Claude Code', '', 'font-size="17"') + T(x + 46, y + 38, 'on my PC', 't-d', 'font-size="13"');
       const scope_phone = (x, y) => `<rect class="ln" x="${x}" y="${y}" width="34" height="62" rx="7"/><line class="dm" x1="${x + 12}" y1="${y + 6}" x2="${x + 22}" y2="${y + 6}"/>`;
       const scope_pc = (x, y) => `<rect class="ln" x="${x}" y="${y}" width="62" height="42" rx="4"/><path class="ln" d="M${x + 24} ${y + 42}v8M${x + 16} ${y + 50}h30"/>`;
       const scope_dac = (x, y) => `<rect class="ln" x="${x}" y="${y}" width="60" height="22" rx="11"/><path class="ln" d="M${x + 60} ${y + 11}h14"/><circle class="ln" cx="${x + 78}" cy="${y + 11}" r="4"/>`;
@@ -5121,8 +5137,8 @@ SCLK_PIN = 11</pre></div>
           sum: 'A fully scheduled pipeline: cron, the Perplexity API and Google TTS produce a spoken news briefing each morning, played with one button.',
         },
         scope: {
-          // Bespoke hero, about 8 s then a hold (14.6 s loop): Claude Code finds the scope and plays a 1 kHz tone on the phone; a dot crosses behind the title
-          // and the phone's small wave draws on the scope. Then the PC plays it, a second dot, and the PC's bigger wave draws over it on the same scale. Verdict last.
+          // Bespoke hero, about 8 s then a hold (14.6 s loop): my PC (left) finds the scope and plays a 1 kHz tone on the phone; a dot crosses behind the title
+          // to the scope (right, with the DAC cabled into CH1) and the phone's small wave draws. Then the PC plays it, a second dot, and the PC's bigger wave draws over it on the same scale. Verdict last.
           hero: (() => {
             const L = 14.6, k = heroKit(L);
             const F = 'rgba(255,255,255,.78)';
@@ -5142,12 +5158,13 @@ SCLK_PIN = 11</pre></div>
               ${draw('hx-scope-w1', 3.0, 4.1)}${draw('hx-scope-w2', 5.7, 6.8)}
             </style>`;
             const up = 'translate3d(0,.7em,0)';
-            const line = (t, top, txt, cur) => `<div class="hx-scope-ln" style="top:${top}em;${k.an(k.show(t, 13.2, up, 0.6))}"><i></i>${txt}${cur ? '<span class="hx-scope-cur"></span>' : ''}</div>`;
-            const spark = c => `<svg viewBox="0 0 30 30" fill="none" stroke="${c}" stroke-width="1.3" stroke-linejoin="round"><path d="M15 2c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg>`;
+            const line = (t, top, txt, cur) => `<div class="hx-scope-ln" style="left:1.3em;top:${top}em;${k.an(k.show(t, 13.2, up, 0.6))}"><i></i>${txt}${cur ? '<span class="hx-scope-cur"></span>' : ''}</div>`;
+            // my PC: a monitor (24em wide, 1em = 10 units) whose screen holds the bench log; the USB wire leaves its right edge at 13em
+            const pc = c => `<svg viewBox="0 0 240 96" fill="none" stroke="${c}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:0;top:0;width:24em;overflow:visible"><rect x="1" y="1" width="238" height="76" rx="6"/><path d="M106 77v11M120 77v11M134 77v11M90 92h60"/></svg>`;
             const Lf = `<div class="hc hc-l" style="width:24em;height:26em;--glow:rgba(207,224,107,.35)">` + css +
-              `<div style="position:absolute;left:0;top:6.6em;width:2.4em">${spark(F)}</div>` +
-              `<div style="position:absolute;left:0;top:6.6em;width:2.4em;filter:drop-shadow(0 0 .5em var(--c));${k.an(k.show(0.2, 13.2, 'none', 0.6))}">${spark('var(--c)')}</div>` +
-              `<div style="position:absolute;left:3.2em;top:6.7em;white-space:nowrap"><div style="font-size:1.15em">Claude Code</div><div class="hc-sm">on my PC, running the bench</div></div>` +
+              `<div style="position:absolute;left:0;top:8.9em;width:24em">${pc('rgba(255,255,255,.45)')}</div>` +
+              `<div style="position:absolute;left:0;top:8.9em;width:24em;filter:drop-shadow(0 0 .5em var(--c));${k.an(k.show(0.2, 13.2, 'none', 0.6))}">${pc('var(--c)')}</div>` +
+              `<div style="position:absolute;left:0;top:5.6em;white-space:nowrap"><div style="font-size:1.15em">My PC</div><div class="hc-sm">running the bench over USB</div></div>` +
               line(0.5, 10.6, 'found Hantek scope on USB') +
               line(1.3, 12.5, 'playing 1 kHz tone on phone') +
               line(4.1, 14.4, 'playing it on PC', true) +
@@ -5158,15 +5175,23 @@ SCLK_PIN = 11</pre></div>
             const R = `<div class="hc hc-r" style="width:29em;height:26em;--glow:rgba(207,224,107,.35)">` +
               `<i class="hc-w hc-wr" style="left:-6em;top:13em;width:6em"></i>` +
               k.pkt(2.5, 0.7, '-6em', '13em', '6em', 'var(--c)') + k.pkt(5.2, 0.7, '-6em', '13em', '6em', 'var(--c)') +
-              // the oscilloscope (shared drawing from scope.vis.js), 28em wide; viewBox starts 18 above the body for the handle,
-              // so the screen's centre line (y = 77) sits at 13em. Both traces scroll like a running scope once they have drawn.
-              `<svg viewBox="0 -18 340 210" style="position:absolute;left:0;top:5.18em;width:28em;overflow:visible">` + scope_css +
+              // the oscilloscope (shared drawing from scope.vis.js) with the DAC to its right: 460 units across 29em (1em = 15.86 units).
+              // The viewBox starts 18 above the body for the handle, so the screen's centre line (y = 77) sits at 13em.
+              // Both traces scroll like a running scope once they have drawn; the DAC's cable into CH1 lights while they play.
+              `<svg viewBox="0 -18 460 210" style="position:absolute;left:0;top:7.01em;width:29em;overflow:visible">` + scope_css +
+                `<g fill="none" stroke-linecap="round" stroke-linejoin="round">` +
+                  `<rect x="372" y="128" width="84" height="40" rx="8" stroke="rgba(255,255,255,.55)" stroke-width="1.3" fill="rgba(248,250,252,0.03)"/>` +
+                  `<circle cx="444" cy="140" r="2.5" fill="var(--c)" stroke="none"/>` +
+                  `<path d="M290 148C298 176 340 178 372 154" stroke="rgba(255,255,255,.45)" stroke-width="2"/>` +
+                  `<path d="M290 148C298 176 340 178 372 154" stroke="var(--c)" stroke-width="2.4" style="filter:drop-shadow(0 0 3px var(--c));${k.an(k.show(2.6, 13.2, 'none', 0.5))}"/>` +
+                `</g>` +
+                `<text x="384" y="153" fill="rgba(255,255,255,.82)" font-size="15" letter-spacing="1">DAC</text>` +
                 scope_hw(0, 0, { l: 'rgba(255,255,255,.55)', d: 'rgba(255,255,255,.2)', a: 'var(--c)', w: 1.3 }) +
                 // same scale for both waves: 0.14 V and 0.40 V peak to peak
                 scope_trace(0, 0, 17.5, 'rgba(255,255,255,.6)', 2, 'class="hx-scope-w" pathLength="1"', `hx-scope-w1 ${L}s linear infinite both`) +
                 `<g style="filter:drop-shadow(0 0 3px var(--c))">` + scope_trace(0, 0, 50, 'var(--c)', 2.4, 'class="hx-scope-w" pathLength="1"', `hx-scope-w2 ${L}s linear infinite both`) + `</g>` +
               `</svg>` +
-              `<div class="hc-sm" style="position:absolute;left:0;top:3.4em;white-space:nowrap">Hantek oscilloscope · same DAC, same scale</div>` +
+              `<div class="hc-sm" style="position:absolute;left:0;top:3.4em;white-space:nowrap">Hantek oscilloscope · DAC into CH1 · same scale</div>` +
               `<div class="hx-scope-rd" style="left:0;top:23em;${k.an(k.show(3.6, 13.2, up, 0.6))}"><b style="color:rgba(255,255,255,.75)">0.14 V</b><span>phone</span></div>` +
               `<div class="hx-scope-rd" style="left:8em;top:23em;${k.an(k.show(6.3, 13.2, up, 0.6))}"><b style="color:var(--c)">0.40 V</b><span>PC</span></div>` +
               `<div class="hx-scope-v" style="${k.an(k.show(7.2, 13.2, up, 0.7))}">PC about 3x higher, +9 dB</div>` +
