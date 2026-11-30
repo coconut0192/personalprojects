@@ -1352,7 +1352,7 @@
     /* typed text: each piece appears at its --t and stays for a third of the loop (one meal's turn), then hides until it types again */
     .pv .ty { animation: pv-ty var(--d, 15s) var(--t, 0s) both infinite; }
     .pv .tyg { animation: pv-tyg var(--d, 15s) var(--t, 0s) both infinite; }
-    @keyframes pv-ty { 0%, 34% { fill-opacity: 1; } 34.01%, 100% { fill-opacity: 0; } }
+    @keyframes pv-ty { 0% { fill-opacity: 0; } 0.1%, 34% { fill-opacity: 1; } 34.01%, 100% { fill-opacity: 0; } } /* hidden until its turn */
     @keyframes pv-tyg { 0% { opacity: 0; } 2%, 34% { opacity: 1; } 34.01%, 100% { opacity: 0; } }
 
     @keyframes pv-on { 0% { opacity: 0; } 6%, 82% { opacity: 1; } 92%, 100% { opacity: 0; } }
@@ -3472,6 +3472,16 @@ SCLK_PIN = 11</pre></div>
     (function () {
       let K = 1; // delay scale: the hero plays each drawing faster
       let heroMeal = -1; // the hero shows one meal, held, instead of the three-meal loop that outlasts its 3.5s turn
+      // width of one 9px monospace character on this device (Consolas on Windows, a different mono font on phones)
+      let monoCW = 0;
+      const monoW = () => {
+        if (monoCW) return monoCW;
+        const ns = 'http://www.w3.org/2000/svg', w = document.createElement('div'), s = document.createElementNS(ns, 'svg'), tx0 = document.createElementNS(ns, 'text');
+        w.className = 'pv'; w.style.cssText = 'position:absolute;visibility:hidden;left:-999px'; tx0.textContent = 'abcdefghij';
+        s.appendChild(tx0); w.appendChild(s); document.body.appendChild(w);
+        monoCW = Math.round(tx0.getComputedTextLength() / 10 * 100) / 100 || 5; w.remove();
+        return monoCW;
+      };
       const st = (t, d, x) => ` style="--t:${t > 0 ? +(t * K).toFixed(2) : t}s${d ? `;--d:${d}s` : ''}${x || ''}"`;
       const sk = (x, y, w, cls = 'k', t) => `<line class="${cls}" x1="${x}" y1="${y}" x2="${x + w}" y2="${y}"${t == null ? '' : st(t)}/>`;
       const chk = (x, y, t) => `<path class="a draw" pathLength="1" d="M${x} ${y}l3 3 6-7"${st(t)}/>`;
@@ -3543,7 +3553,7 @@ SCLK_PIN = 11</pre></div>
           ['I had 3 eggs and a cup of milk', [['egg', '3 large', '150 g', 210], ['milk', '1 cup', '240 ml', 150]], [27, 13, 22]],
           ['I had a bowl of dal and 2 rotis', [['dal', '1 bowl', '200 g', 230], ['roti', '2 pieces', '80 g', 240]], [19, 74, 11]],
         ]; const solo = heroMeal >= 0;
-        const CW = 5, T0 = 0.3, PER = solo ? 0.035 / K : 0.05; // character width (9px monospace), typing start, seconds per character (the hero types at its own pace, not 0.4x)
+        const CW = monoW(), T0 = 0.3, PER = solo ? 0.035 / K : 0.05; // character width (9px monospace), typing start, seconds per character (the hero types at its own pace, not 0.4x)
         return (solo ? [meals[heroMeal % meals.length]] : meals).map(([say, items, [p, c, f]], k) => {
           const kcal = items.reduce((t, it) => t + it[3], 0);
           const dv = n1(15 * K), tv = solo ? 11 : dv; // tv: in the hero, typed pieces stay up past its 3.5 s turn (34% of 11 s)
